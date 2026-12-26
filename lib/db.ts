@@ -78,7 +78,7 @@ class PgPoolWrapper {
 
 if (!(global as any).pool) {
   const host = DB_CONFIG.host || 'localhost';
-  const useSsl = host !== 'localhost' && host !== '127.0.0.1' && host !== 'mariadb' && host !== 'mariadb_prod' && !host.startsWith('172.');
+  const useSsl = process.env.DB_SSL !== 'false' && host !== 'localhost' && host !== '127.0.0.1' && host !== 'mariadb' && host !== 'mariadb_prod' && host !== 'n8n-postgres' && !host.startsWith('172.');
   
   const parsedOptions = parseDatabaseUrl(DB_CONFIG.url || '');
   const connectionOptions = parsedOptions ? {
