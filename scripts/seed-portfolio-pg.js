@@ -934,7 +934,7 @@ const CV_DOCUMENTS_SEED = [
     headline: 'Desarrollador Full Stack | React 19, Astro, Fastify 5 y SQL',
     location_line: 'Bogotá, Colombia · Remoto LATAM/US · andreyyeisonmg@gmail.com · +57 350 549 8014',
     summary:
-      'Desarrollador Full Stack orientado a aplicaciones web y APIs REST tipadas en producción desde 2023 con React 19, Astro, Node.js (Fastify 5 y Express), TypeScript, PostgreSQL, MySQL y SQLite. Enfocado en arquitectura limpia, validación con Zod, seguridad JWT/OAuth2 y despliegues en Docker.',
+      'Desarrollador Full Stack especializado en aplicaciones web, APIs REST tipadas y bases de datos con React 19, Astro, Node.js (Fastify 5 y Express), TypeScript, PostgreSQL, MySQL y SQLite. Enfocado en validación con Zod, seguridad JWT/OAuth2, rendimiento y despliegues en Docker.',
     file_url: '/cv-fullstack.pdf',
     download_name: 'CV_Jeison_Molina_Fullstack.pdf',
     experience: [
@@ -997,7 +997,7 @@ const CV_DOCUMENTS_SEED = [
     headline: 'Desarrollador Python y Automatización | ETL, RPA, n8n e IA local',
     location_line: 'Bogotá, Colombia · Remoto LATAM/US · andreyyeisonmg@gmail.com · +57 350 549 8014',
     summary:
-      'Desarrollador Python orientado a automatización e integración de datos desde 2023: pipelines ETL masivos, bots RPA y 6 workflows activos en n8n (129 nodos; 12 documentados) con PostgreSQL, Microsoft Graph API e inferencia local en Ollama sin costos de API.',
+      'Desarrollador Python especializado en automatización, pipelines ETL e integración de datos con Pandas, Excel, SQL, n8n, PostgreSQL, Microsoft Graph API e inferencia local en Ollama. Convierto procesos manuales en flujos confiables y auditables sin costos de API.',
     file_url: '/cv-automation.pdf',
     download_name: 'CV_Jeison_Molina_Automation.pdf',
     experience: [
@@ -1059,7 +1059,7 @@ const CV_DOCUMENTS_SEED = [
     headline: 'Soporte TI, Microsoft 365 y CloudOps | Linux, Docker y Redes',
     location_line: 'Bogotá, Colombia · Remoto LATAM/US · andreyyeisonmg@gmail.com · +57 350 549 8014',
     summary:
-      'Especialista en Soporte TI (N1/N2), Microsoft 365 y CloudOps desde 2023: administración de identidades en Azure AD, resolución de incidentes bajo SLA en ServiceNow/Jira y operación de infraestructura Ubuntu Server, Docker Compose, Nginx y Cloudflare Zero Trust.',
+      'Especialista en Soporte TI (N1/N2), Microsoft 365 y CloudOps con ServiceNow, Jira, Azure AD, Ubuntu Server, Docker Compose, Nginx y Cloudflare Zero Trust. Enfocado en gestión de identidades, resolución de incidentes bajo SLA y operación segura de servicios.',
     file_url: '/cv-helpdesk.pdf',
     download_name: 'CV_Jeison_Molina_Soporte_CloudOps.pdf',
     experience: [
@@ -1144,7 +1144,7 @@ const CV_ENTRIES_SEED = [
     section_type: 'sobre_mi',
     title: 'Desarrollador Full Stack, Automatización y Soporte TI',
     summary:
-      'Desarrollador de software y especialista en tecnología desde 2023, enfocado en llevar soluciones a operación real: aplicaciones web, automatización con Python, soporte TI y servidores Linux. Experiencia entregando plataformas para más de 5.000 usuarios, conciliación automática de registros y atención técnica bajo SLA.',
+      'Desarrollador de software y especialista en tecnología enfocado en llevar soluciones a operación real. Trabajo con React, Astro, Node.js, Python, SQL, Power BI, n8n, Microsoft 365 y Linux (Docker, Nginx, Cloudflare Tunnel), entregando plataformas para +5.000 usuarios, conciliación automática de datos y soporte bajo SLA.',
     url: '/cv-general.pdf',
     sort_order: 1,
   },
@@ -1155,7 +1155,7 @@ const CV_ENTRIES_SEED = [
     section_type: 'sobre_mi',
     title: 'Desarrollador Full Stack | React, Astro y Node.js',
     summary:
-      'Desarrollador Full Stack con trayectoria desde 2023 construyendo aplicaciones web, APIs y bases de datos en uso real. He diseñado plataformas de carnetización digital (+5.000 usuarios), comercio electrónico y reservas en línea, priorizando rendimiento, seguridad de accesos y código mantenible.',
+      'Desarrollador Full Stack especializado en aplicaciones web, APIs REST y bases de datos con TypeScript, React, Astro, Next.js, Node.js (Express/Fastify), PostgreSQL y MySQL. Enfocado en interfaces claras, seguridad de accesos, rendimiento de consultas y entregas listas para operación real.',
     url: '/cv-fullstack.pdf',
     sort_order: 1,
   },
@@ -1165,7 +1165,7 @@ const CV_ENTRIES_SEED = [
     section_type: 'sobre_mi',
     title: 'Desarrollador Python y Automatización | Datos y Flujos',
     summary:
-      'Desarrollador Python especializado en automatización de procesos e integración de datos desde 2023. Convierto tareas manuales en flujos confiables y auditables: ahorro de hasta 12 días al mes procesando +50.000 registros diarios, gestión automática de cuentas Microsoft 365 y reportes en Power BI.',
+      'Desarrollador Python enfocado en automatización de procesos, ETL e integración de datos con Pandas, Excel, Power BI, SQL, n8n, Microsoft Graph API y Ollama (IA local). Transformo tareas manuales en flujos confiables y auditables, desde conciliación diaria masiva hasta gestión automática de cuentas.',
     url: '/cv-automation.pdf',
     sort_order: 1,
   },
@@ -1175,7 +1175,7 @@ const CV_ENTRIES_SEED = [
     section_type: 'sobre_mi',
     title: 'Soporte TI, Microsoft 365 y Servidores Linux',
     summary:
-      'Técnico y especialista en soporte TI, Microsoft 365 y servidores Linux desde 2023. Experiencia resolviendo incidentes en ServiceNow y Jira (+95% cumplimiento SLA), automatizando la gestión de +500 cuentas corporativas y operando servicios en Docker publicados con acceso cifrado por Cloudflare Tunnel.',
+      'Especialista en soporte TI, Microsoft 365 y servidores Linux con ServiceNow, Jira, Azure AD, Ubuntu, Docker, Nginx, Cloudflare Tunnel, redes Wi-Fi/VPN/DNS y scripting en PowerShell y Python. Enfocado en estabilidad operativa, atención bajo SLA y administración segura de infraestructura.',
     url: '/cv-helpdesk.pdf',
     sort_order: 1,
   },
@@ -1230,7 +1230,7 @@ const CV_ENTRIES_SEED = [
     end_date: '2024-03-31',
     is_current: false,
     highlights: [
-      'Integraciones en Python y SQL (+30% estabilidad) y Power BI en la mitad del tiempo.',
+      'Creé integraciones Python y SQL (+30% estabilidad) y aceleré Power BI (-50%).',
     ],
     tags: ['Python', 'SQL', 'Power BI'],
     sort_order: 3,

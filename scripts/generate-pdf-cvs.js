@@ -258,7 +258,7 @@ function buildPdfBuffer(cvData) {
 const staticRoleCvData = {
   fullstack: {
     title: 'Desarrollador Full Stack | React 19, Astro, Fastify 5 y SQL',
-    bio: 'Desarrollador Full Stack orientado a aplicaciones web y APIs REST tipadas en producción desde 2023 con React 19, Astro, Node.js (Fastify 5 y Express), TypeScript, PostgreSQL, MySQL y SQLite. Enfocado en arquitectura limpia, validación con Zod, seguridad JWT/OAuth2 y despliegues en Docker.',
+    bio: 'Desarrollador Full Stack especializado en aplicaciones web, APIs REST tipadas y bases de datos con React 19, Astro, Node.js (Fastify 5 y Express), TypeScript, PostgreSQL, MySQL y SQLite. Enfocado en validación con Zod, seguridad JWT/OAuth2, rendimiento y despliegues en Docker.',
     skills: [
       { name: 'TypeScript', category: 'Lenguajes' },
       { name: 'JavaScript (ES6+)', category: 'Lenguajes' },
@@ -329,7 +329,7 @@ const staticRoleCvData = {
   },
   automation: {
     title: 'Desarrollador Python y Automatización | ETL, RPA, n8n e IA local',
-    bio: 'Desarrollador Python orientado a automatización e integración de datos desde 2023: pipelines ETL masivos, bots RPA y 6 workflows activos en n8n (129 nodos) con PostgreSQL, Microsoft Graph API e inferencia local en Ollama sin costos de API.',
+    bio: 'Desarrollador Python especializado en automatización, pipelines ETL e integración de datos con Pandas, Excel, SQL, n8n, PostgreSQL, Microsoft Graph API e inferencia local en Ollama. Convierto procesos manuales en flujos confiables y auditables sin costos de API.',
     skills: [
       { name: 'Python', category: 'Lenguajes' },
       { name: 'SQL', category: 'Lenguajes' },
@@ -395,7 +395,7 @@ const staticRoleCvData = {
   },
   helpdesk: {
     title: 'Soporte TI, Microsoft 365 y CloudOps | Linux, Docker y Redes',
-    bio: 'Especialista en Soporte TI (N1/N2), Microsoft 365 y CloudOps desde 2023: administración de identidades en Azure AD, resolución de incidentes bajo SLA en ServiceNow/Jira y operación de infraestructura Ubuntu Server, Docker Compose, Nginx y Cloudflare Zero Trust.',
+    bio: 'Especialista en Soporte TI (N1/N2), Microsoft 365 y CloudOps con ServiceNow, Jira, Azure AD, Ubuntu Server, Docker Compose, Nginx y Cloudflare Zero Trust. Enfocado en gestión de identidades, resolución de incidentes bajo SLA y operación segura de servicios.',
     skills: [
       { name: 'N1/N2', category: 'Soporte TI e Identidad' },
       { name: 'ServiceNow', category: 'Soporte TI e Identidad' },
