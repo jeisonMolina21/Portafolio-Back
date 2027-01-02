@@ -54,7 +54,7 @@ const PROFILE_SEED = {
   email: 'andreyyeisonmg@gmail.com',
   linkedin: 'https://www.linkedin.com/in/jeison-molina12/',
   github: 'https://github.com/jeisonMolina21',
-  image_url: '/profile-cutout.webp',
+  image_url: '/api/media/profile-cutout.webp',
   cv_backend_url: '/cv-fullstack.pdf',
   cv_automation_url: '/cv-automation.pdf',
   cv_helpdesk_url: '/cv-helpdesk.pdf',
@@ -63,7 +63,7 @@ const PROFILE_SEED = {
   seo_title: 'Jeison Molina | Fullstack, IA local y automatización n8n',
   seo_description:
     'Portafolio de Jeison Molina en Bogotá: aplicaciones con React 19, Astro y Fastify 5, automatización ETL en Python, n8n e IA local en Ollama.',
-  og_image_url: 'https://portafolio.markivo.site/og-image.jpg',
+  og_image_url: '/api/media/og-image.jpg',
 };
 
 const METRICS_SEED = [
@@ -181,14 +181,14 @@ const PROJECTS_SEED = [
       'Frontend React 19 + Vite desacoplado de un servidor Fastify 5 con JWT, Helmet, rate limit, validación Zod y Prisma ORM sobre SQLite.',
     result:
       '10 rutas REST documentadas en OpenAPI y motor de búsqueda preparado para escalar a proveedores federados.',
-    image_url: '/marketify-hero.jpg',
+    image_url: '/api/media/marketify-hero.jpg',
     github_url: 'https://github.com/jeisonMolina21/Marketify',
     tech_stack: 'TypeScript, React 19, Vite 8, Fastify 5, Prisma 6, SQLite, Zod, Swagger UI',
     images: [
       {
         label: 'Tienda',
-        webp: '/marketify-hero.webp',
-        fallback: '/marketify-hero.jpg',
+        webp: '/api/media/marketify-hero.webp',
+        fallback: '/api/media/marketify-hero.jpg',
         width: 1280,
         height: 720,
         alt: 'Portada de la tienda e-commerce Marketify',
@@ -196,8 +196,8 @@ const PROJECTS_SEED = [
       },
       {
         label: 'Dashboard',
-        webp: '/marketify-admin.webp',
-        fallback: '/marketify-admin.jpg',
+        webp: '/api/media/marketify-admin.webp',
+        fallback: '/api/media/marketify-admin.jpg',
         width: 1280,
         height: 714,
         alt: 'Panel administrativo de analíticas en Marketify',
@@ -242,14 +242,14 @@ const PROJECTS_SEED = [
       'API Express con Sequelize, MySQL, Helmet y JWT junto a un portal React 19 con diseñador de plantillas y cobros vía Mercado Pago.',
     result:
       'Más de 5.000 credenciales gestionables con identidad visual personalizada y aislamiento lógico por organización.',
-    image_url: '/corecredential-dark.jpg',
+    image_url: '/api/media/corecredential-dark.jpg',
     github_url: 'https://github.com/jeisonMolina21/CoreCredencialFront',
     tech_stack: 'React 19, Vite, Express, Sequelize, MySQL, JWT, Mercado Pago, Joi',
     images: [
       {
         label: 'Plataforma',
-        webp: '/corecredential-dark.webp',
-        fallback: '/corecredential-dark.jpg',
+        webp: '/api/media/corecredential-dark.webp',
+        fallback: '/api/media/corecredential-dark.jpg',
         width: 1280,
         height: 720,
         alt: 'Portada SaaS de gestión inteligente de carnets digitales en CoreCredential',
@@ -257,8 +257,8 @@ const PROJECTS_SEED = [
       },
       {
         label: 'Actividad',
-        webp: '/corecredential-preview.webp',
-        fallback: '/corecredential-preview.png',
+        webp: '/api/media/corecredential-preview.webp',
+        fallback: '/api/media/corecredential-preview.png',
         width: 1280,
         height: 720,
         alt: 'Panel administrativo y vista HTML de CoreCredential',
@@ -306,14 +306,14 @@ const PROJECTS_SEED = [
       'Arquitectura de islas en Astro 7 + React 19 con Nanostores, API Fastify 5 + Zod + Sequelize, cliente móvil web y concierge IA en Typebot + n8n + Gemini.',
     result:
       'Tres clientes web/móvil compartiendo el mismo backend tipado en Docker + Nginx y atención 24/7 respaldada por PostgreSQL.',
-    image_url: '/urbanos-preview.jpg',
+    image_url: '/api/media/urbanos-preview.jpg',
     github_url: 'https://github.com/jeisonMolina21/Guamal-Front',
     tech_stack: 'Astro 7, React 19, Tailwind 4, Fastify 5, TypeScript, Zod, Sequelize, Nanostores, n8n',
     images: [
       {
         label: 'Villa MCJ',
-        webp: '/urbanos-preview.webp',
-        fallback: '/urbanos-preview.jpg',
+        webp: '/api/media/urbanos-preview.webp',
+        fallback: '/api/media/urbanos-preview.jpg',
         width: 1280,
         height: 720,
         alt: 'Portada real de Villa MCJ en Vereda Las Violetas, Guamal, Meta',
@@ -321,8 +321,8 @@ const PROJECTS_SEED = [
       },
       {
         label: 'Reservas',
-        webp: '/guamal-reservas.webp',
-        fallback: '/guamal-reservas.jpg',
+        webp: '/api/media/guamal-reservas.webp',
+        fallback: '/api/media/guamal-reservas.jpg',
         width: 1280,
         height: 720,
         alt: 'Buscador real de disponibilidad check-in y check-out en Guamal Mini Barrio',
@@ -369,14 +369,14 @@ const PROJECTS_SEED = [
     action:
       'Scripts ETL en Python que limpian, agrupan por departamento y reordenan hojas de asistencia, empaquetados con instalador automático .exe.',
     result: 'Procesa más de 50.000 marcas diarias y elimina hasta 12 días de trabajo manual al mes.',
-    image_url: '/kairos-dashboard.jpg',
+    image_url: '/api/media/kairos-dashboard.jpg',
     github_url: 'https://github.com/jeisonMolina21/kairos-1.1',
     tech_stack: 'Python, Pandas, PyInstaller, Excel ETL, Batch',
     images: [
       {
         label: 'Pipeline',
-        webp: '/kairos-dashboard.webp',
-        fallback: '/kairos-dashboard.jpg',
+        webp: '/api/media/kairos-dashboard.webp',
+        fallback: '/api/media/kairos-dashboard.jpg',
         width: 1200,
         height: 670,
         alt: 'Vista del pipeline de conciliación biométrica Kairós',
@@ -423,14 +423,14 @@ const PROJECTS_SEED = [
       'Stack Ubuntu en Docker Compose (19 contenedores) con Nginx Alpine, PostgreSQL 16, MariaDB, Redis, Typebot, Nextcloud, BentoPDF, Cloudflare Tunnel y 4 modelos Ollama CPU.',
     result:
       'Despliegue continuo en portafolio.markivo.site con 6 workflows activos (129 nodos), 158 vacantes deduplicadas y cero costos recurrentes de inferencia.',
-    image_url: '/hermes-dashboard.jpg',
+    image_url: '/api/media/hermes-dashboard.jpg',
     github_url: 'https://github.com/jeisonMolina21/Portafolio-Front',
     tech_stack: 'Astro 6, React 19, Next.js, Docker Compose, Nginx, n8n, Ollama, PostgreSQL, Cloudflare Tunnel',
     images: [
       {
         label: 'Orquestación',
-        webp: '/hermes-dashboard.webp',
-        fallback: '/hermes-dashboard.jpg',
+        webp: '/api/media/hermes-dashboard.webp',
+        fallback: '/api/media/hermes-dashboard.jpg',
         width: 1200,
         height: 670,
         alt: 'Orquestación de flujos e identidades en el homeserver privado',
@@ -438,8 +438,8 @@ const PROJECTS_SEED = [
       },
       {
         label: 'BentoPDF',
-        webp: '/homeserver-bentopdf.webp',
-        fallback: '/homeserver-bentopdf.jpg',
+        webp: '/api/media/homeserver-bentopdf.webp',
+        fallback: '/api/media/homeserver-bentopdf.jpg',
         width: 1280,
         height: 720,
         alt: 'Herramienta BentoPDF autohospedada en el homeserver sobre Docker',

@@ -330,3 +330,24 @@ ORDER BY
   role_scope,
   sort_order,
   start_date DESC NULLS LAST;
+
+-- 13. Almacén binario de imágenes y multimedia en PostgreSQL (sin archivos quemados en el front)
+CREATE TABLE IF NOT EXISTS media_assets (
+  id SERIAL PRIMARY KEY,
+  asset_key TEXT NOT NULL UNIQUE
+    CHECK (asset_key ~ '^[a-z0-9][a-z0-9._-]{0,127}$'),
+  filename TEXT NOT NULL,
+  mime_type TEXT NOT NULL
+    CHECK (mime_type IN ('image/webp', 'image/jpeg', 'image/png', 'image/gif', 'video/mp4')),
+  size_bytes INTEGER NOT NULL CHECK (size_bytes > 0),
+  alt_text TEXT,
+  sha256 TEXT NOT NULL,
+  content BYTEA NOT NULL,
+  is_active BOOLEAN NOT NULL DEFAULT true,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS media_assets_active_idx
+  ON media_assets (asset_key)
+  WHERE is_active = true;
