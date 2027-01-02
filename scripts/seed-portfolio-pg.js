@@ -75,7 +75,7 @@ const METRICS_SEED = [
 const EXPERIENCE_SEED = [
   {
     company: 'Fundación Universitaria Horizonte · Bogotá',
-    role: 'Desarrollador Fullstack, Automatización y Soporte TI',
+    role: 'Auxiliar de Tecnología',
     period: 'Jul 2025 - Mar 2026',
     description:
       'Carnetización digital institucional (React, Node.js, PostgreSQL), ETL biométrico Kairós, sincronización Microsoft 365 con Graph API y soporte N1/N2 en ServiceNow.',
@@ -939,7 +939,7 @@ const CV_DOCUMENTS_SEED = [
     download_name: 'CV_Jeison_Molina_Fullstack.pdf',
     experience: [
       {
-        role: 'Desarrollador Fullstack, Automatización y Soporte TI',
+        role: 'Auxiliar de Tecnología',
         company: 'Fundación Universitaria Horizonte · Bogotá',
         period: 'Jul 2025 – Mar 2026',
         highlights: [
@@ -1002,7 +1002,7 @@ const CV_DOCUMENTS_SEED = [
     download_name: 'CV_Jeison_Molina_Automation.pdf',
     experience: [
       {
-        role: 'Desarrollador Python y Especialista en Automatización',
+        role: 'Auxiliar de Tecnología',
         company: 'Fundación Universitaria Horizonte · Bogotá',
         period: 'Jul 2025 – Mar 2026',
         highlights: [
@@ -1064,7 +1064,7 @@ const CV_DOCUMENTS_SEED = [
     download_name: 'CV_Jeison_Molina_Soporte_CloudOps.pdf',
     experience: [
       {
-        role: 'Soporte TI, Mesa de Ayuda y Administración M365',
+        role: 'Auxiliar de Tecnología',
         company: 'Fundación Universitaria Horizonte · Bogotá',
         period: 'Jul 2025 – Mar 2026',
         highlights: [
@@ -1185,7 +1185,7 @@ const CV_ENTRIES_SEED = [
     entry_key: 'exp_horizonte_fullstack',
     role_scope: 'fullstack',
     section_type: 'experiencia',
-    title: 'Desarrollador Fullstack, Automatización y Soporte TI',
+    title: 'Auxiliar de Tecnología',
     organization: 'Fundación Universitaria Horizonte',
     location: 'Bogotá',
     period_label: 'Jul 2025 – Mar 2026',
@@ -1240,7 +1240,7 @@ const CV_ENTRIES_SEED = [
     entry_key: 'exp_horizonte_automation',
     role_scope: 'automation',
     section_type: 'experiencia',
-    title: 'Desarrollador Fullstack, Automatización y Soporte TI',
+    title: 'Auxiliar de Tecnología',
     organization: 'Fundación Universitaria Horizonte',
     location: 'Bogotá',
     period_label: 'Jul 2025 – Mar 2026',
@@ -1295,7 +1295,7 @@ const CV_ENTRIES_SEED = [
     entry_key: 'exp_horizonte_cloud',
     role_scope: 'cloud',
     section_type: 'experiencia',
-    title: 'Desarrollador Fullstack, Automatización y Soporte TI',
+    title: 'Auxiliar de Tecnología',
     organization: 'Fundación Universitaria Horizonte',
     location: 'Bogotá',
     period_label: 'Jul 2025 – Mar 2026',

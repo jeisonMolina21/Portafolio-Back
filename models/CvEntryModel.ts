@@ -120,7 +120,7 @@ function mergeExperiencesForGeneral(entries: CvEntryRow[]) {
     if (!grouped.has(key)) {
       const roleTitle =
         row.organization === 'Fundación Universitaria Horizonte'
-          ? 'Desarrollador Fullstack, Automatización y Soporte TI'
+          ? 'Auxiliar de Tecnología'
           : row.organization === 'Freelance'
             ? 'Desarrollador Fullstack y Automatización'
             : 'Ingeniero de Automatización e Integraciones';
