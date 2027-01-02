@@ -66,7 +66,7 @@ export async function GET(req: NextRequest) {
       projects: built.projects,
       languages: built.languages,
       certifications: built.certifications,
-      compact: roleKey === 'general',
+      compact: roleKey !== 'general',
     };
 
     const pdfBuffer = await buildAtsPdf(pdfData);

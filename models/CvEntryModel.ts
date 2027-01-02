@@ -115,6 +115,9 @@ function mergeExperiencesForGeneral(entries: CvEntryRow[]) {
     }
   >();
 
+  const limitPerArea = 2;
+  const countByOrgArea = new Map<string, number>();
+
   for (const row of ordered) {
     const key = `${row.organization || ''}|${row.period_label || ''}`;
     if (!grouped.has(key)) {
@@ -134,9 +137,8 @@ function mergeExperiencesForGeneral(entries: CvEntryRow[]) {
       });
     }
     const bucket = grouped.get(key)!;
-    // En el CV Integral conserva 1 logro de mayor impacto por área para lectura clara y aireada
-    const limitPerArea = 1;
-    let added = 0;
+    const areaKey = `${key}|${row.role_scope}`;
+    let added = countByOrgArea.get(areaKey) || 0;
     for (const h of row.highlights) {
       if (!bucket.seen.has(h) && added < limitPerArea) {
         bucket.seen.add(h);
@@ -144,6 +146,7 @@ function mergeExperiencesForGeneral(entries: CvEntryRow[]) {
         added += 1;
       }
     }
+    countByOrgArea.set(areaKey, added);
   }
 
   return Array.from(grouped.values())
@@ -201,6 +204,8 @@ function mergeProjectsForGeneral(entries: CvEntryRow[]) {
     'proj_fs_guamal',
     'proj_auto_kairos',
     'proj_auto_n8n',
+    'proj_auto_concierge',
+    'proj_auto_homeserver',
     'proj_cloud_homeserver',
   ];
   const rows = entries.filter((e) => e.section_type === 'proyecto');
@@ -235,7 +240,7 @@ function mergeProjectsForGeneral(entries: CvEntryRow[]) {
       desc: row.summary || '',
       url: row.url || null,
     });
-    if (out.length >= 6) break;
+    if (out.length >= 8) break;
   }
   return out;
 }

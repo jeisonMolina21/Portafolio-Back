@@ -57,8 +57,8 @@ export function buildAtsPdf(cvData: any): Promise<Buffer> {
     const bodySize = compact ? 8.8 : 9.4;
     const bulletSize = compact ? 8.6 : 9.2;
     const lineGap = compact ? 1.5 : 2.1;
-    const sectionGap = compact ? 0.55 : 0.78;
-    const itemGap = compact ? 0.34 : 0.48;
+    const sectionGap = compact ? 0.36 : 0.78;
+    const itemGap = compact ? 0.28 : 0.48;
 
     const profile = cvData.profile || {};
     const fullName = String(profile.full_name || 'Jeison Molina');
@@ -127,7 +127,16 @@ export function buildAtsPdf(cvData: any): Promise<Buffer> {
     doc.y = headerRuleY + 4;
     doc.x = MARGIN_X;
 
-    const drawSectionHeader = (label: string) => {
+    const ensureSpace = (needed: number) => {
+      if (doc.y + needed > 792 - MARGIN_BOTTOM) {
+        doc.addPage();
+        doc.y = MARGIN_TOP;
+        doc.x = MARGIN_X;
+      }
+    };
+
+    const drawSectionHeader = (label: string, minSpace = 58) => {
+      ensureSpace(minSpace);
       doc.moveDown(sectionGap);
       doc
         .font('Helvetica-Bold')
@@ -161,6 +170,7 @@ export function buildAtsPdf(cvData: any): Promise<Buffer> {
     if (experiences.length > 0) {
       drawSectionHeader(lang === 'en' ? 'Experience' : 'Experiencia laboral');
       experiences.forEach((exp: any, expIdx: number) => {
+        ensureSpace(72);
         const yStart = doc.y;
         const roleLabel = String(exp.role || exp.title || '');
         const companyLabel = String(exp.company || exp.organization || '');
@@ -211,6 +221,7 @@ export function buildAtsPdf(cvData: any): Promise<Buffer> {
     if (projects.length > 0) {
       drawSectionHeader(lang === 'en' ? 'Selected Projects' : 'Proyectos destacados');
       projects.forEach((proj: any, idx: number) => {
+        ensureSpace(44);
         const name = String(proj.name || proj.title || '');
         const stack = String(proj.stack || proj.tech_stack || '');
         const desc = String(proj.desc || proj.description || '');
@@ -328,7 +339,7 @@ export function buildAtsPdf(cvData: any): Promise<Buffer> {
 
     const languages = Array.isArray(cvData.languages) ? cvData.languages : [];
     if (languages.length > 0) {
-      drawSectionHeader(lang === 'en' ? 'Languages' : 'Idiomas');
+      drawSectionHeader(lang === 'en' ? 'Languages' : 'Idiomas', 26);
       doc
         .font('Helvetica')
         .fontSize(compact ? 8.6 : 9.1)
@@ -360,6 +371,27 @@ export function buildAtsPdf(cvData: any): Promise<Buffer> {
           .text(`• ${text}`, MARGIN_X + 3, doc.y, { width: CONTENT_WIDTH - 3 });
         doc.moveDown(0.16);
       });
+    }
+
+    // Numeración discreta solo cuando el documento tiene 2 o más páginas (sin disparar salto automático)
+    const range = doc.bufferedPageRange();
+    if (range.count > 1) {
+      for (let p = range.start; p < range.start + range.count; p++) {
+        doc.switchToPage(p);
+        const oldBottom = doc.page.margins.bottom;
+        doc.page.margins.bottom = 0;
+        doc
+          .font('Helvetica')
+          .fontSize(7.8)
+          .fillColor(COLOR_MUTED)
+          .text(
+            `${fullName}  ·  ${lang === 'en' ? 'Page' : 'Página'} ${p - range.start + 1} / ${range.count}`,
+            MARGIN_X,
+            792 - 22,
+            { width: CONTENT_WIDTH, align: 'right', lineBreak: false }
+          );
+        doc.page.margins.bottom = oldBottom;
+      }
     }
 
     doc.end();
