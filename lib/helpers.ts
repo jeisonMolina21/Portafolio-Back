@@ -1,48 +1,47 @@
 /**
- * @file helpers.ts
- * @description Funciones de utilidad compartidas en el backend para procesamiento de URLs de base de datos,
- * manipulación de expresiones regulares y gestión de cabeceras CORS.
+ * @fileoverview Utilidades compartidas del backend: parseo de URL PostgreSQL/MySQL,
+ * escape de expresiones regulares y política CORS estricta con soporte a `portafolio.markivo.site`.
  */
 
+const DEFAULT_ALLOWED_ORIGINS = [
+  'https://portafolio.markivo.site',
+  'http://localhost:4321',
+  'http://127.0.0.1:4321',
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
+];
+
 /**
- * Analiza de manera segura una URL de conexión de base de datos MySQL.
- * 
- * @description
- * **Qué hace:** Convierte una cadena de conexión URL de base de datos MySQL en un objeto estructurado
- * compatible con la configuración de `mysql2`.
- * 
- * **Cómo lo hace:** Utiliza el objeto nativo de Node.js `URL` para extraer las propiedades individuales del host,
- * puerto, credenciales de usuario, nombre de la base de datos y decodificar caracteres especiales de la contraseña.
- * 
- * **Qué recibe (Inputs):**
- * - `url` (string): Cadena de conexión MySQL (ej. "mysql://user:pass@host:port/database").
- * 
- * **Cómo lo envía (Outputs):**
- * - (object | null): Objeto con las propiedades de conexión de `mysql2` o `null` si falla el formateo.
- * 
- * **Qué soluciona:** Evita fallas de conexión donde el controlador de MySQL ignora la propiedad `uri`
- * en entornos serverless cuando se le pasa directamente una variable de entorno.
- * 
- * **Ejemplo de uso:**
- * ```typescript
- * const config = parseDatabaseUrl("mysql://root:p%40ss@127.0.0.1:3306/db");
- * // Devuelve: { host: "127.0.0.1", port: 3306, user: "root", password: "p@ss", database: "db", ssl: { ... } }
- * ```
+ * Convierte una URL de conexión PostgreSQL o MySQL en opciones estructuradas.
+ * Usa puerto 5432 por defecto para PostgreSQL y desactiva SSL en hosts locales/internos.
+ * @param url - Cadena de conexión (`postgresql://...` o `mysql://...`).
+ * @returns Configuración de pool o `null` si la URL está vacía o inválida.
  */
 export const parseDatabaseUrl = (url: string) => {
   if (!url) return null;
   try {
     const parsed = new URL(url);
     const host = parsed.hostname;
-    const useSsl = url.includes('ssl=true') || 
-      (host !== 'localhost' && host !== '127.0.0.1' && host !== 'mariadb' && host !== 'mariadb_prod' && !host.startsWith('172.'));
+    const isPostgres = parsed.protocol.startsWith('postgres');
+    const defaultPort = isPostgres ? 5432 : 3306;
+    const isInternalHost =
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host === 'n8n-postgres' ||
+      host === 'mariadb' ||
+      host === 'mariadb_prod' ||
+      host.startsWith('172.');
+    const useSsl =
+      process.env.DB_SSL !== 'false' &&
+      (url.includes('ssl=true') || url.includes('sslmode=require') || !isInternalHost);
+
     return {
       host,
-      port: parsed.port ? parseInt(parsed.port) : 3306,
+      port: parsed.port ? parseInt(parsed.port, 10) : defaultPort,
       user: decodeURIComponent(parsed.username),
       password: decodeURIComponent(parsed.password),
       database: parsed.pathname.replace(/^\//, ''),
-      ssl: useSsl ? { rejectUnauthorized: false } : undefined
+      ssl: useSsl ? { rejectUnauthorized: false } : undefined,
     };
   } catch (err) {
     console.error('Failed to parse database connection URL:', err);
@@ -51,67 +50,44 @@ export const parseDatabaseUrl = (url: string) => {
 };
 
 /**
- * Escapa los caracteres de control de expresiones regulares.
- * 
- * @description
- * **Qué hace:** Prepara cadenas de texto de entrada para ser interpoladas de manera segura dentro de una expresión regular dinámica.
- * 
- * **Cómo lo hace:** Ejecuta un reemplazo global con regex escapando caracteres especiales (`/ \ - ^ $ * + ? . ( ) | [ ] { }`) anteponiéndoles una barra invertida.
- * 
- * **Qué recibe (Inputs):**
- * - `str` (string): La cadena de texto cruda a escapar (ej. "Sobre mí").
- * 
- * **Cómo lo envía (Outputs):**
- * - (string): La cadena con caracteres especiales escapados de forma segura.
- * 
- * **Qué soluciona:** Previene errores de sintaxis en tiempo de ejecución al inicializar la clase `RegExp`
- * si el texto buscado contiene símbolos de expresión regular (como paréntesis o signos de interrogación).
- * 
- * **Ejemplo de uso:**
- * ```typescript
- * const escaped = escapeRegex("Sobre mí");
- * // Devuelve: "Sobre mí"
- * ```
+ * Escapa metacaracteres para interpolación segura dentro de `RegExp`.
  */
 export const escapeRegex = (str: string): string => {
   return str.replace(/[/\-\\^$*+?.()|[\]{}]/g, '\\$&');
 };
 
 /**
- * Genera el conjunto estándar de cabeceras CORS del backend.
- * 
- * @description
- * **Qué hace:** Genera los headers HTTP necesarios para autorizar llamadas desde clientes externos
- * controlando la política de origen cruzado (CORS).
- * 
- * **Cómo lo hace:** Compara el origen que realiza la solicitud con orígenes locales permitidos o subdominios
- * de Vercel y asigna dinámicamente las cabeceras `'Access-Control-Allow-Origin'`, `'Access-Control-Allow-Methods'`, etc.
- * 
- * **Qué recibe (Inputs):**
- * - `origin` (string, opcional): Cabecera de origen recibida de la petición del cliente.
- * 
- * **Cómo lo envía (Outputs):**
- * - (Record<string, string>): Un diccionario clave-valor con las cabeceras HTTP de CORS aplicables.
- * 
- * **Qué soluciona:** Centraliza y automatiza el control de peticiones de origen cruzado (CORS) tanto en desarrollo local
- * (Astro en puerto `4321`) como en producción desplegada en Vercel.
- * 
- * **Ejemplo de uso:**
- * ```typescript
- * const headers = getCorsHeaders("http://localhost:4321");
- * // Devuelve: { 'Access-Control-Allow-Origin': 'http://localhost:4321', ... }
- * ```
+ * Obtiene el conjunto de orígenes permitidos desde `FRONTEND_URL` y `CORS_ORIGINS`.
+ */
+function getAllowedOrigins(): string[] {
+  const configured = [process.env.FRONTEND_URL, process.env.CORS_ORIGINS]
+    .filter(Boolean)
+    .flatMap((raw) => (raw as string).split(','))
+    .map((item) => item.trim().replace(/\/$/, ''))
+    .filter(Boolean);
+  return Array.from(new Set([...DEFAULT_ALLOWED_ORIGINS, ...configured]));
+}
+
+/**
+ * Genera cabeceras CORS estrictas sin combinar `*` con credenciales.
+ * Permite `portafolio.markivo.site`, localhost, `127.0.0.1`, previews `.vercel.app` y
+ * cualquier origen listado en `FRONTEND_URL`/`CORS_ORIGINS`.
+ * @param origin - Cabecera `Origin` de la petición.
  */
 export const getCorsHeaders = (origin?: string | null): Record<string, string> => {
-  const FRONTEND_URL = process.env.FRONTEND_URL || 'https://jeison-molina-portafolio.vercel.app';
-  const isLocal = origin && (origin.includes('localhost') || origin.includes('127.0.0.1'));
-  const isVercel = origin && (origin.endsWith('.vercel.app') || origin === FRONTEND_URL);
-  const allowed = (isLocal || isVercel) ? origin : FRONTEND_URL;
-  
+  const allowlist = getAllowedOrigins();
+  const normalized = origin ? origin.replace(/\/$/, '') : '';
+  const isLocal =
+    normalized.startsWith('http://localhost:') || normalized.startsWith('http://127.0.0.1:');
+  const isVercel = normalized.endsWith('.vercel.app');
+  const isAllowed = Boolean(normalized) && (allowlist.includes(normalized) || isLocal || isVercel);
+  const allowedOrigin = isAllowed ? normalized : allowlist[0];
+
   return {
-    'Access-Control-Allow-Origin': allowed || '*',
-    'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Requested-With',
+    'Access-Control-Allow-Origin': allowedOrigin,
+    Vary: 'Origin',
+    'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Requested-With, X-Api-Key',
     'Access-Control-Max-Age': '86400',
   };
 };

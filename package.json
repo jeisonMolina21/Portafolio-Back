@@ -11,7 +11,8 @@
     "start": "next start",
     "lint": "next lint",
     "test": "node lib/helpers.test.mjs",
-    "seed": "node scripts/seed-3-profiles.js"
+    "seed": "node scripts/seed-portfolio-pg.js",
+    "db:migrate-seed": "node scripts/seed-portfolio-pg.js"
   },
   "dependencies": {
     "@types/bcryptjs": "^2.4.6",

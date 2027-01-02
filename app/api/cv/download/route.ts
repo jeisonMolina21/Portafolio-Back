@@ -1,106 +1,88 @@
+/**
+ * @fileoverview Descarga dinámica de CV PDF ATS generada directamente desde
+ * la tabla maestra `cv_entries` en PostgreSQL (`?role=fullstack|automation|cloud|helpdesk`).
+ */
 import { NextRequest, NextResponse } from 'next/server';
-import { PortfolioService } from '@/services/PortfolioService';
-import { optionsResponse } from '@/lib/cors';
+import { CvEntryModel } from '@/models/CvEntryModel';
+import { optionsResponse, withCors } from '@/lib/cors';
 import { buildAtsPdf } from '@/lib/pdf';
-import { ProfileModel } from '@/models/ProfileModel';
-import { ExperienceModel } from '@/models/ExperienceModel';
-import { ProjectModel } from '@/models/ProjectModel';
-import { EducationModel } from '@/models/EducationModel';
-import pool from '@/lib/db';
 
 export async function OPTIONS(req: NextRequest) {
   return optionsResponse(req.headers.get('origin'));
 }
 
+function normalizeRoleKey(raw: string): 'general' | 'fullstack' | 'automation' | 'cloud' {
+  const val = raw.toLowerCase().trim();
+  if (val === 'general' || val === 'integral' || val === 'todos' || val === 'all' || val === 'master') {
+    return 'general';
+  }
+  if (val === 'automation' || val === 'automatizaciones' || val === 'automatizacion' || val === 'ia') {
+    return 'automation';
+  }
+  if (val === 'cloud' || val === 'helpdesk' || val === 'soporte' || val === 'support' || val === 'cloudops') {
+    return 'cloud';
+  }
+  return 'fullstack';
+}
+
 export async function GET(req: NextRequest) {
   const origin = req.headers.get('origin');
-  
+
   try {
-    const { searchParams } = req.nextUrl;
-    const lang = (searchParams.get('lang') || 'es').toLowerCase();
-    const role = (searchParams.get('role') || 'fullstack').toLowerCase();
+    const roleKey = normalizeRoleKey(req.nextUrl.searchParams.get('role') || 'fullstack');
+    const lang = req.nextUrl.searchParams.get('lang') === 'en' ? 'en' : 'es';
+    const entries = await CvEntryModel.getAll({ role: roleKey, activeOnly: true });
 
-    const targetLang = (lang === 'en' || lang === 'es') ? lang : 'es';
-
-    // 1. Select profile ID and experience keyword based on targeted role
-    let profileId = 1;
-    let roleKeyword = 'fullstack';
-
-    if (role === 'automation' || role === 'automatizaciones' || role === 'automatizacion') {
-      profileId = 2;
-      roleKeyword = 'automation';
-    } else if (role === 'helpdesk' || role === 'soporte' || role === 'support') {
-      profileId = 3;
-      roleKeyword = 'helpdesk';
+    if (!entries.length) {
+      return withCors(new NextResponse('No hay entradas activas en cv_entries', { status: 404 }), origin);
     }
 
-    // 2. Fetch the role-specific profile settings from DB
-    const profileRaw = await ProfileModel.getById(profileId);
-    if (!profileRaw) {
-      return new NextResponse(`Profile not found for ID ${profileId}`, { status: 404 });
+    const built = CvEntryModel.buildCvDocuments(entries).find((d) => d.role_key === roleKey);
+    if (!built) {
+      return withCors(new NextResponse('Perfil de CV no encontrado', { status: 404 }), origin);
     }
-    
-    // Process profile translations (processes metrics, localized title, bio, etc.)
-    // We cast to any to call processProfile which is private, or we can use it directly
-    const profile = await (PortfolioService as any).processProfile(profileRaw, targetLang);
 
-    // 3. Fetch experiences from DB and filter down to exactly 1 (the latest Horizonte one tailored to the role)
-    const experiencesAll = await ExperienceModel.getAll(targetLang);
-    const experiences = experiencesAll.filter((exp: any) => {
-      // Keep only the latest experience (Fundación Universitaria Horizonte) matching the role keyword
-      if (exp.company === 'Fundación Universitaria Horizonte') {
-        const roleLower = exp.role.toLowerCase();
-        if (roleKeyword === 'fullstack') {
-          return roleLower.includes('full stack') || roleLower.includes('fullstack');
-        }
-        if (roleKeyword === 'automation') {
-          return roleLower.includes('automatización') || roleLower.includes('automation');
-        }
-        if (roleKeyword === 'helpdesk') {
-          return roleLower.includes('soporte') || roleLower.includes('helpdesk');
-        }
-      }
-      return false;
-    });
-
-    // 4. Fetch skills and projects dynamically from DB
-    const [ [skillRows], educationRows, projectsAll ]: any = await Promise.all([
-      pool.query('SELECT * FROM skills ORDER BY name ASC'),
-      EducationModel.getAll(),
-      ProjectModel.getAll()
-    ]);
-
-    // Format skills and projects
-    const education = await (PortfolioService as any).processEducation(educationRows, targetLang);
-    const projects = await (PortfolioService as any).processProjects(projectsAll, targetLang);
-    const skills = skillRows;
-
-    // 5. Merge data
-    const mergedData = {
-      lang: targetLang,
-      profile,
-      experience: experiences,
-      skills,
-      projects,
-      education
+    const contact = entries.find((e) => e.section_type === 'contacto');
+    const pdfData = {
+      lang,
+      profile: {
+        full_name: contact?.title || 'Jeison Molina',
+        title: built.headline,
+        bio: built.summary,
+        location: contact?.organization || 'Bogotá, Colombia',
+        email: contact?.tags[0] || 'andreyyeisonmg@gmail.com',
+        whatsapp: contact?.tags[1] || '+57 350 549 8014',
+        linkedin: contact?.tags[2] || 'https://www.linkedin.com/in/jeison-molina12/',
+        github: contact?.tags[3] || 'https://github.com/jeisonMolina21',
+        portfolio_url: contact?.url || 'https://portafolio.markivo.site',
+      },
+      experience: built.experience,
+      skills: built.skills,
+      education: built.educationItems.map((e) => ({
+        degree: e.title,
+        institution: e.organization || '',
+        period_label: e.period_label || '',
+      })),
+      projects: built.projects,
+      languages: built.languages,
+      certifications: built.certifications,
+      compact: roleKey === 'general',
     };
 
-    // 6. Generate PDF Buffer
-    const pdfBuffer = await buildAtsPdf(mergedData);
-
-    // 7. Return PDF Response
-    return new NextResponse(pdfBuffer as any, {
-      status: 200,
-      headers: {
-        'Content-Type': 'application/pdf',
-        'Content-Disposition': `inline; filename="CV_Jeison_Molina_${roleKeyword}_${targetLang}.pdf"`,
-        'Access-Control-Allow-Origin': origin || '*',
-        'Access-Control-Allow-Credentials': 'true'
-      }
-    });
-
+    const pdfBuffer = await buildAtsPdf(pdfData);
+    return withCors(
+      new NextResponse(pdfBuffer as any, {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/pdf',
+          'Content-Disposition': `inline; filename="${built.download_name}"`,
+          'Cache-Control': 'no-store',
+        },
+      }),
+      origin
+    );
   } catch (error: any) {
     console.error('Error serving dynamic CV PDF:', error);
-    return new NextResponse('Internal Server Error: ' + error.message, { status: 500 });
+    return withCors(new NextResponse('Internal Server Error', { status: 500 }), origin);
   }
 }

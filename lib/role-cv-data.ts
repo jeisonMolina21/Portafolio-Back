@@ -1,3 +1,8 @@
+/**
+ * @fileoverview Datos estructurados de hojas de vida por perfil (ES / EN) alineados
+ * a los hechos verificados del portafolio y repositorios reales de GitHub.
+ */
+
 export interface CvRoleDetail {
   title: string;
   bio: string;
@@ -18,366 +23,375 @@ export interface CvRoleDetail {
 export const roleCvData: Record<string, Record<string, CvRoleDetail>> = {
   fullstack: {
     es: {
-      title: 'Junior Full Stack Developer | Python (Django REST) & React | APIs & SQL',
-      bio: 'Desarrollador Full Stack Junior con sólida base en ingeniería de software, arquitectura de APIs RESTful y desarrollo web moderno. Experiencia práctica construyendo microservicios y endpoints seguros con Python (Django REST Framework) y Node.js, interfaces interactivas con React y bases de datos relacionales (PostgreSQL, MySQL, SQL Server). Enfocado en código limpio, automatizaciones de datos (ETL) y contenedores Docker.',
+      title: 'Desarrollador Full Stack | React 19, Astro, Fastify 5 y SQL',
+      bio: 'Desarrollador Full Stack con 2.5 años de experiencia construyendo aplicaciones web y APIs REST tipadas con React 19, Astro, Node.js (Fastify 5 y Express), TypeScript, PostgreSQL, MySQL y SQLite. Enfocado en arquitectura limpia, validación con Zod, seguridad JWT/OAuth2 y despliegues en Docker.',
       skills: [
-        { name: 'Python', category: 'Lenguajes' },
-        { name: 'JavaScript (ES6+)', category: 'Lenguajes' },
         { name: 'TypeScript', category: 'Lenguajes' },
+        { name: 'JavaScript (ES6+)', category: 'Lenguajes' },
+        { name: 'Python', category: 'Lenguajes' },
         { name: 'SQL', category: 'Lenguajes' },
+        { name: 'React 19', category: 'Frontend' },
+        { name: 'Astro 6/7', category: 'Frontend' },
+        { name: 'Next.js', category: 'Frontend' },
+        { name: 'Tailwind CSS 4', category: 'Frontend' },
         { name: 'HTML5 / CSS3', category: 'Frontend' },
-        { name: 'React', category: 'Frontend' },
-        { name: 'Next.js 14', category: 'Frontend' },
-        { name: 'Astro', category: 'Frontend' },
-        { name: 'Tailwind CSS', category: 'Frontend' },
-        { name: 'Django / DRF', category: 'Backend' },
-        { name: 'Node.js (Express)', category: 'Backend' },
-        { name: 'REST APIs & Webhooks', category: 'Backend' },
+        { name: 'Node.js', category: 'Backend' },
+        { name: 'Fastify 5', category: 'Backend' },
+        { name: 'Express', category: 'Backend' },
+        { name: 'REST APIs & OpenAPI', category: 'Backend' },
+        { name: 'Zod / Prisma / Sequelize', category: 'Backend' },
         { name: 'JWT & OAuth2', category: 'Backend' },
         { name: 'PostgreSQL', category: 'Bases de Datos' },
-        { name: 'MySQL', category: 'Bases de Datos' },
+        { name: 'MySQL / MariaDB', category: 'Bases de Datos' },
+        { name: 'SQLite', category: 'Bases de Datos' },
         { name: 'SQL Server', category: 'Bases de Datos' },
-        { name: 'Docker', category: 'DevOps & Tools' },
-        { name: 'Git & GitHub', category: 'DevOps & Tools' },
-        { name: 'Linux (Ubuntu Server)', category: 'DevOps & Tools' }
+        { name: 'Docker', category: 'DevOps y Herramientas' },
+        { name: 'Nginx', category: 'DevOps y Herramientas' },
+        { name: 'Git & GitHub', category: 'DevOps y Herramientas' },
+        { name: 'Linux (Ubuntu Server)', category: 'DevOps y Herramientas' },
       ],
       experience: [
         {
-          company: 'Fundación Universitaria Horizonte',
-          role: 'Full Stack Developer (Auxiliar de Tecnología)',
-          period: 'Julio 2025 – Actualidad',
-          description: `- Arquitecté e implementé la plataforma institucional de carnetización digital utilizando PostgreSQL, Backend en Python (Django REST Framework) / Node.js y Frontend reactivo en React.
-- Desarrollé APIs REST con autenticación segura OAuth2 y JWT, integrando Microsoft Graph API y Azure Active Directory para el autoprovisionamiento de más de 500 usuarios activos.
-- Construí un pipeline automatizado de procesamiento de datos con Pandas para conciliar más de 50,000 registros biométricos diarios con cero pérdidas de paquetes.
-- Optimicé procesos del backend e integré vistas de bases de datos reduciendo la latencia de consultas críticas en un 40%.`
+          company: 'Fundación Universitaria Horizonte · Bogotá',
+          role: 'Desarrollador Fullstack, Automatización y Soporte TI',
+          period: 'Jul 2025 – Mar 2026',
+          description: `- Arquitecté la plataforma de carnetización digital (React, Node.js/Express, PostgreSQL/MySQL) con JWT y RBAC para más de 5.000 usuarios.
+- Integré Microsoft Graph API y Azure AD para sincronizar y aprovisionar más de 500 cuentas institucionales.
+- Optimicé vistas y consultas críticas de base de datos reduciendo tiempos de respuesta en un 40%.`,
         },
         {
-          company: 'Freelance',
-          role: 'Python Developer & Automation Specialist',
-          period: 'Abril 2024 – Actualidad',
-          description: `- Desarrollo de un SaaS E-commerce Multi-Tenant con Next.js 14, React y SQL Server, integrando pasarelas de pago y facturación electrónica DIAN.
-- Diseñé y optimicé bases de datos relacionales, creando índices y refinando procedimientos almacenados que aumentaron la velocidad de extracción de datos en un 60%.
-- Implementación de flujos de autenticación OAuth 2.0 y servicios backend rápidos con Node.js y TypeScript.`
+          company: 'Freelance · Remoto',
+          role: 'Desarrollador Fullstack y Backend',
+          period: 'Abr 2024 – Actualidad',
+          description: `- Construí Marketify con React 19, TypeScript, Fastify 5, Prisma, SQLite, Zod y 10 rutas REST documentadas en OpenAPI/Swagger.
+- Desarrollé CoreCredential (SaaS multi-tenant de carnets QR con Express, Sequelize, MySQL y Mercado Pago) y Guamal (Astro 7 + Fastify 5).
+- Creé índices y procedimientos almacenados acelerando reportes SQL en un 60%.`,
         },
         {
-          company: 'Gi Group',
-          role: 'Automation Engineer',
-          period: 'Octubre 2023 – Marzo 2024',
-          description: `- Desarrollo de scripts de integración en Python y bases de datos relacionales para optimizar la carga y sincronización de datos empresariales.
-- Optimización de scripts de backend con un manejo robusto de logs de errores, aumentando la estabilidad del procesamiento en un 30%.`
-        }
+          company: 'Gi Group · Bogotá',
+          role: 'Ingeniero de Integraciones y Automatización',
+          period: 'Oct 2023 – Mar 2024',
+          description: `- Desarrollé scripts de integración en Python y SQL para sincronización empresarial con logs estructurados (+30% estabilidad).`,
+        },
       ],
       projects: [
         {
-          title: 'Marketify: SaaS E-commerce Multi-Tenant',
-          tech_stack: 'Node.js, Next.js 14, React, SQL Server, Tailwind CSS',
-          description: 'Plataforma completa de comercio electrónico con arquitectura multi-tenant con aislamiento de datos, catálogo interactivo de productos, facturación electrónica integrada (DIAN) y carga masiva de inventarios vía CSV.'
+          title: 'Marketify',
+          tech_stack: 'React 19, TypeScript, Fastify 5, Prisma, SQLite, Zod, Swagger UI',
+          description:
+            'E-commerce tipado con catálogo, carrito, RBAC, cotizaciones y webhooks documentados en OpenAPI.',
         },
         {
-          title: 'Identity Digital Pass: Sistema de Carnetización',
-          tech_stack: 'React, Node.js, Express, PostgreSQL, Docker, VPS Ubuntu',
-          description: 'Sistema institucional con arquitectura de microservicios para la emisión digital y validación en tiempo real de carnets académicos mediante códigos QR únicos y control de acceso basado en roles.'
-        }
-      ]
+          title: 'CoreCredential',
+          tech_stack: 'React 19, Express, Sequelize, MySQL, JWT, Mercado Pago',
+          description:
+            'SaaS multi-tenant para diseñar, emitir y validar carnets digitales con códigos QR únicos.',
+        },
+      ],
     },
     en: {
-      title: 'Junior Full Stack Developer | Python (Django REST) & React | APIs & SQL',
-      bio: 'Junior Full Stack Developer with a strong software engineering foundation, RESTful API architecture expertise, and modern web application development skills. Practical experience building microservices and secure endpoints with Python (Django REST Framework) and Node.js, responsive interfaces with React, and relational databases (PostgreSQL, MySQL, SQL Server). Focused on clean code, ETL pipelines, and Docker containerization.',
+      title: 'Full Stack Developer | React 19, Astro, Fastify 5 & SQL',
+      bio: 'Full Stack Developer with 2.5 years of experience building typed web applications and REST APIs with React 19, Astro, Node.js (Fastify 5 & Express), TypeScript, PostgreSQL, MySQL, and SQLite. Focused on clean architecture, Zod validation, JWT/OAuth2 security, and Docker deployments.',
       skills: [
-        { name: 'Python', category: 'Languages' },
-        { name: 'JavaScript (ES6+)', category: 'Languages' },
         { name: 'TypeScript', category: 'Languages' },
+        { name: 'JavaScript (ES6+)', category: 'Languages' },
+        { name: 'Python', category: 'Languages' },
         { name: 'SQL', category: 'Languages' },
-        { name: 'HTML5 / CSS3', category: 'Frontend' },
-        { name: 'React', category: 'Frontend' },
-        { name: 'Next.js 14', category: 'Frontend' },
-        { name: 'Astro', category: 'Frontend' },
-        { name: 'Tailwind CSS', category: 'Frontend' },
-        { name: 'Django / DRF', category: 'Backend' },
-        { name: 'Node.js (Express)', category: 'Backend' },
-        { name: 'REST APIs & Webhooks', category: 'Backend' },
+        { name: 'React 19', category: 'Frontend' },
+        { name: 'Astro 6/7', category: 'Frontend' },
+        { name: 'Next.js', category: 'Frontend' },
+        { name: 'Tailwind CSS 4', category: 'Frontend' },
+        { name: 'Node.js', category: 'Backend' },
+        { name: 'Fastify 5', category: 'Backend' },
+        { name: 'Express', category: 'Backend' },
+        { name: 'REST APIs & OpenAPI', category: 'Backend' },
+        { name: 'Zod / Prisma / Sequelize', category: 'Backend' },
         { name: 'JWT & OAuth2', category: 'Backend' },
         { name: 'PostgreSQL', category: 'Databases' },
-        { name: 'MySQL', category: 'Databases' },
+        { name: 'MySQL / MariaDB', category: 'Databases' },
+        { name: 'SQLite', category: 'Databases' },
         { name: 'SQL Server', category: 'Databases' },
         { name: 'Docker', category: 'DevOps & Tools' },
+        { name: 'Nginx', category: 'DevOps & Tools' },
         { name: 'Git & GitHub', category: 'DevOps & Tools' },
-        { name: 'Linux (Ubuntu Server)', category: 'DevOps & Tools' }
+        { name: 'Linux (Ubuntu Server)', category: 'DevOps & Tools' },
       ],
       experience: [
         {
-          company: 'Fundación Universitaria Horizonte',
-          role: 'Full Stack Developer (IT Assistant)',
-          period: 'July 2025 – Present',
-          description: `- Architected and implemented the complete digital ID platform using PostgreSQL, Python (Django REST Framework) / Node.js backend, and a reactive React frontend.
-- Developed REST APIs with secure OAuth2 and JWT authentication, integrating Microsoft Graph API and Azure Active Directory for 500+ active users.
-- Built an automated data processing pipeline with Pandas to reconcile 50,000+ daily biometric records with zero packet loss.
-- Optimized backend procedures and database views, reducing critical query latency by 40%.`
+          company: 'Fundación Universitaria Horizonte · Bogotá',
+          role: 'Full Stack Developer, Automation & IT Support',
+          period: 'Jul 2025 – Mar 2026',
+          description: `- Architected the digital ID platform (React, Node.js/Express, PostgreSQL/MySQL) with JWT and RBAC for 5,000+ users.
+- Integrated Microsoft Graph API and Azure AD to sync and provision 500+ institutional accounts.
+- Optimized critical database views and queries, reducing response latency by 40%.`,
         },
         {
-          company: 'Freelance',
-          role: 'Python Developer & Automation Specialist',
-          period: 'April 2024 – Present',
-          description: `- Developing a Multi-Tenant E-commerce SaaS utilizing Next.js 14, React, and SQL Server, incorporating payment gateways and DIAN electronic invoicing.
-- Designed and optimized relational databases, creating indexes and refining stored procedures that improved data extraction speed by 60%.
-- Implemented OAuth 2.0 authentication flows and rapid backend services with Node.js and TypeScript.`
+          company: 'Freelance · Remote',
+          role: 'Full Stack & Backend Developer',
+          period: 'Apr 2024 – Present',
+          description: `- Built Marketify with React 19, TypeScript, Fastify 5, Prisma, SQLite, Zod, and 10 OpenAPI/Swagger REST routes.
+- Developed CoreCredential (multi-tenant QR ID SaaS using Express, Sequelize, MySQL, and Mercado Pago) and Guamal (Astro 7 + Fastify 5).
+- Created indexes and stored procedures accelerating SQL reports by 60%.`,
         },
         {
-          company: 'Gi Group',
-          role: 'Automation Engineer',
-          period: 'October 2023 – March 2024',
-          description: `- Developed Python integration scripts and relational database queries to optimize corporate data synchronization.
-- Enhanced backend scripts with structured error logging, improving batch processing stability by 30%.`
-        }
+          company: 'Gi Group · Bogotá',
+          role: 'Integrations & Automation Engineer',
+          period: 'Oct 2023 – Mar 2024',
+          description: `- Developed Python and SQL integration scripts with structured logging (+30% batch stability).`,
+        },
       ],
       projects: [
         {
-          title: 'Marketify: SaaS E-commerce Multi-Tenant',
-          tech_stack: 'Node.js, Next.js 14, React, SQL Server, Tailwind CSS',
-          description: 'A comprehensive multi-tenant e-commerce platform featuring data isolation, interactive product catalog, DIAN electronic invoicing integration, and bulk inventory upload via CSV.'
+          title: 'Marketify',
+          tech_stack: 'React 19, TypeScript, Fastify 5, Prisma, SQLite, Zod, Swagger UI',
+          description:
+            'Typed e-commerce platform with catalog, cart, RBAC, quotes, and webhooks documented in OpenAPI.',
         },
         {
-          title: 'Identity Digital Pass: Digital ID System',
-          tech_stack: 'React, Node.js, Express, PostgreSQL, Docker, Ubuntu VPS',
-          description: 'Institutional system with a microservices architecture for digital issuance and real-time validation of academic IDs through unique QR codes and role-based access control.'
-        }
-      ]
-    }
+          title: 'CoreCredential',
+          tech_stack: 'React 19, Express, Sequelize, MySQL, JWT, Mercado Pago',
+          description:
+            'Multi-tenant SaaS for designing, issuing, and validating digital ID cards with unique QR codes.',
+        },
+      ],
+    },
   },
   automation: {
     es: {
-      title: 'Junior Automation & Data Engineer | Python, RPA & ETL Pipelines',
-      bio: 'Desarrollador Junior enfocado en automatización de procesos (RPA), ingeniería de datos y desarrollo de pipelines ETL en Python. Experiencia práctica optimizando flujos de trabajo masivos con Pandas (+50,000 registros diarios), integrando APIs cloud con Microsoft Graph API y Azure Active Directory, y orquestando arquitecturas eficientes.',
+      title: 'Desarrollador Python y Automatización | ETL, RPA, n8n e IA local',
+      bio: 'Desarrollador Python y especialista en automatización con 2.5 años de experiencia creando pipelines ETL masivos, bots RPA y 9 workflows autónomos en n8n con PostgreSQL, Microsoft Graph API e inferencia local en Ollama sin costos de API.',
       skills: [
         { name: 'Python', category: 'Lenguajes' },
         { name: 'SQL', category: 'Lenguajes' },
+        { name: 'TypeScript', category: 'Lenguajes' },
         { name: 'JavaScript', category: 'Lenguajes' },
         { name: 'PowerShell / Bash', category: 'Lenguajes' },
-        { name: 'Pandas', category: 'Data & ETL' },
-        { name: 'NumPy', category: 'Data & ETL' },
-        { name: 'ETL Pipelines', category: 'Data & ETL' },
-        { name: 'Power BI', category: 'Data & ETL' },
-        { name: 'n8n Workflow Engine', category: 'Automatización' },
-        { name: 'Microsoft Graph API', category: 'Automatización' },
-        { name: 'RPA & Scripting', category: 'Automatización' },
-        { name: 'Django / DRF', category: 'Backend' },
-        { name: 'REST APIs & Webhooks', category: 'Backend' },
-        { name: 'PostgreSQL', category: 'Bases de Datos' },
-        { name: 'MySQL', category: 'Bases de Datos' },
-        { name: 'SQL Server', category: 'Bases de Datos' },
-        { name: 'Docker', category: 'DevOps & Tools' },
-        { name: 'Git & GitHub', category: 'DevOps & Tools' },
-        { name: 'Linux System Admin', category: 'DevOps & Tools' }
+        { name: 'Pandas', category: 'Datos y ETL' },
+        { name: 'NumPy', category: 'Datos y ETL' },
+        { name: 'Pipelines ETL', category: 'Datos y ETL' },
+        { name: 'Excel Automation', category: 'Datos y ETL' },
+        { name: 'PyInstaller', category: 'Datos y ETL' },
+        { name: 'Power BI', category: 'Datos y ETL' },
+        { name: 'n8n', category: 'Automatización e IA' },
+        { name: 'Ollama (Qwen 2.5, DeepSeek R1)', category: 'Automatización e IA' },
+        { name: 'Microsoft Graph API', category: 'Automatización e IA' },
+        { name: 'OAuth 2.0', category: 'Automatización e IA' },
+        { name: 'RPA', category: 'Automatización e IA' },
+        { name: 'PostgreSQL', category: 'Datos y DevOps' },
+        { name: 'MySQL / MariaDB', category: 'Datos y DevOps' },
+        { name: 'Redis', category: 'Datos y DevOps' },
+        { name: 'Docker Compose', category: 'Datos y DevOps' },
+        { name: 'Linux', category: 'Datos y DevOps' },
+        { name: 'Cloudflare Tunnel', category: 'Datos y DevOps' },
       ],
       experience: [
         {
-          company: 'Fundación Universitaria Horizonte',
-          role: 'Python Developer & Automation Specialist',
-          period: 'Julio 2025 – Actualidad',
-          description: `- Diseñé e implementé pipelines ETL con Python y Pandas para procesar, limpiar e ingestar más de 50,000 registros biométricos diarios con un 99.8% de integridad.
-- Automaticé el aprovisionamiento y sincronización en tiempo real de identidades de Microsoft 365 con Azure AD mediante Python y Graph API, reduciendo el 70% de validaciones manuales.
-- Orquesté flujos de trabajo asíncronos y sub-workflows modulares con n8n que automatizaron la generación y envío de reportes académicos por correo electrónico.`
+          company: 'Fundación Universitaria Horizonte · Bogotá',
+          role: 'Desarrollador Python y Especialista en Automatización',
+          period: 'Jul 2025 – Mar 2026',
+          description: `- Construí pipelines ETL en Python y Pandas (Proyecto Kairós) para procesar 50.000+ marcas biométricas diarias con 99.8% de integridad.
+- Automaticé aprovisionamiento de identidades M365/Azure AD con n8n, Python y Graph API (-70% validaciones manuales).
+- Orquesté sub-workflows asíncronos en n8n para generación y envío de reportes académicos.`,
         },
         {
-          company: 'Freelance',
-          role: 'Python Developer & Automation Specialist',
-          period: 'Abril 2024 – Actualidad',
-          description: `- Construcción de bots RPA en Python para la migración de datos desde hojas de cálculo Excel a MySQL y automatización de conciliaciones bancarias, ahorrando un 60% del tiempo operativo.
-- Desarrollo de scripts para el procesamiento automático de archivos de nómina y facturas XML con análisis de estructura y generación de logs.
-- Integración de servicios web y APIs REST de terceros para automatizar el flujo de información empresarial.`
+          company: 'Freelance · Remoto',
+          role: 'Desarrollador Python y Automatización IA',
+          period: 'Abr 2024 – Actualidad',
+          description: `- Desplegué homeserver IA con Ubuntu, Docker Compose, n8n, PostgreSQL y Ollama CPU (Qwen 2.5, DeepSeek R1) con $0/mes en tokens.
+- Desarrollé bots RPA en Python para migrar Excel a MySQL y conciliaciones operativas (-60% tiempo manual).`,
         },
         {
-          company: 'Gi Group',
-          role: 'Automation Engineer',
-          period: 'Octubre 2023 – Marzo 2024',
-          description: `- Automaticé procesos de extracción y carga (ETL) con Python y MySQL para alimentar tableros de Power BI, reduciendo a la mitad el tiempo de generación de reportes ejecutivos.
-- Creación de scripts en Python con manejo estructurado de logs y alertas para auditar la consistencia de datos financieros.`
-        }
+          company: 'Gi Group · Bogotá',
+          role: 'Ingeniero de Automatización',
+          period: 'Oct 2023 – Mar 2024',
+          description: `- Implementé ETL en Python y MySQL alimentando Power BI, reduciendo a la mitad el tiempo de reportes ejecutivos.`,
+        },
       ],
       projects: [
         {
-          title: 'Proyecto Kairós: Automatización Control de Accesos Biométricos',
-          tech_stack: 'Python, Pandas, ZKTeco API, MySQL, ETL',
-          description: 'Script de automatización para la extracción, transformación y carga (ETL) de datos biométricos de torniquetes. Valida automáticamente horarios e inconsistencias, reduciendo 12 días de trabajo manual al mes.'
+          title: 'Kairós',
+          tech_stack: 'Python, Pandas, Excel ETL, PyInstaller',
+          description:
+            'Motor de escritorio .exe que procesa más de 50.000 marcas biométricas diarias y ahorra hasta 12 días manuales al mes.',
         },
         {
-          title: 'Proyecto Hermes: Sincronización Automática Microsoft 365',
-          tech_stack: 'Python, n8n, Microsoft Graph API, Azure AD, OAuth2',
-          description: 'Ecosistema de automatización híbrido que sincroniza en tiempo real datos de usuarios académicos hacia Azure Active Directory, aprovisionando de manera masiva cuentas institucionales y licencias.'
-        }
-      ]
+          title: 'Homeserver IA y Orquestador n8n',
+          tech_stack: 'n8n, Ollama CPU, PostgreSQL, Docker Compose, Cloudflare Tunnel',
+          description:
+            '9 workflows autónomos (Telegram, radar ATS y verificación M365) operando 24/7 sin APIs de pago.',
+        },
+      ],
     },
     en: {
-      title: 'Junior Automation & Data Engineer | Python, RPA & ETL Pipelines',
-      bio: 'Junior Developer focused on robotic process automation (RPA), data engineering, and ETL pipeline development in Python. Practical experience optimizing high-volume data workflows with Pandas (50k+ daily records), integrating cloud APIs with Microsoft Graph API and Azure Active Directory, and building resilient automated pipelines.',
+      title: 'Python Developer & Automation Specialist | ETL, RPA, n8n & Local AI',
+      bio: 'Python Developer & Automation Specialist with 2.5 years of experience building high-volume ETL pipelines, RPA bots, and 9 autonomous n8n workflows backed by PostgreSQL, Microsoft Graph API, and local Ollama CPU inference at zero API cost.',
       skills: [
         { name: 'Python', category: 'Languages' },
         { name: 'SQL', category: 'Languages' },
-        { name: 'JavaScript', category: 'Languages' },
+        { name: 'TypeScript', category: 'Languages' },
         { name: 'PowerShell / Bash', category: 'Languages' },
-        { name: 'Pandas', category: 'Data & ETL' },
-        { name: 'NumPy', category: 'Data & ETL' },
+        { name: 'Pandas / NumPy', category: 'Data & ETL' },
         { name: 'ETL Pipelines', category: 'Data & ETL' },
+        { name: 'PyInstaller', category: 'Data & ETL' },
         { name: 'Power BI', category: 'Data & ETL' },
-        { name: 'n8n Workflow Engine', category: 'Automation' },
-        { name: 'Microsoft Graph API', category: 'Automation' },
-        { name: 'RPA & Scripting', category: 'Automation' },
-        { name: 'Django / DRF', category: 'Backend' },
-        { name: 'REST APIs & Webhooks', category: 'Backend' },
-        { name: 'PostgreSQL', category: 'Databases' },
-        { name: 'MySQL', category: 'Databases' },
-        { name: 'SQL Server', category: 'Databases' },
-        { name: 'Docker', category: 'DevOps & Tools' },
-        { name: 'Git & GitHub', category: 'DevOps & Tools' },
-        { name: 'Linux System Admin', category: 'DevOps & Tools' }
+        { name: 'n8n', category: 'Automation & AI' },
+        { name: 'Ollama (Qwen 2.5, DeepSeek R1)', category: 'Automation & AI' },
+        { name: 'Microsoft Graph API', category: 'Automation & AI' },
+        { name: 'OAuth 2.0 / RPA', category: 'Automation & AI' },
+        { name: 'PostgreSQL / MySQL / Redis', category: 'Data & DevOps' },
+        { name: 'Docker Compose / Linux / Cloudflare Tunnel', category: 'Data & DevOps' },
       ],
       experience: [
         {
-          company: 'Fundación Universitaria Horizonte',
+          company: 'Fundación Universitaria Horizonte · Bogotá',
           role: 'Python Developer & Automation Specialist',
-          period: 'July 2025 – Present',
-          description: `- Designed and implemented ETL pipelines using Python and Pandas to process, clean, and ingest 50k+ daily biometric records with 99.8% integrity.
-- Automated real-time provisioning and synchronization of Microsoft 365 identities with Azure AD using Python and Graph API, reducing manual validation work by 70%.
-- Orchestrated asynchronous workflows in n8n that automated academic report generation and scheduled email distributions.`
+          period: 'Jul 2025 – Mar 2026',
+          description: `- Built Python & Pandas ETL pipelines (Kairós) processing 50,000+ daily biometric records with 99.8% integrity.
+- Automated M365/Azure AD identity provisioning with n8n, Python, and Graph API (-70% manual checks).
+- Orchestrated asynchronous n8n sub-workflows for academic report delivery.`,
         },
         {
-          company: 'Freelance',
-          role: 'Python Developer & Automation Specialist',
-          period: 'April 2024 – Present',
-          description: `- Built Python RPA bots for data migration from Excel spreadsheets to MySQL and automated bank reconciliations, saving 60% of operational time.
-- Developed scripts for automated processing of payroll files and XML invoices with structural analysis and error log generation.
-- Integrated third-party web services and REST APIs to automate enterprise data flow.`
+          company: 'Freelance · Remote',
+          role: 'Python & AI Automation Developer',
+          period: 'Apr 2024 – Present',
+          description: `- Deployed a self-hosted AI stack with Ubuntu, Docker Compose, n8n, PostgreSQL, and Ollama CPU ($0/mo token cost).
+- Built Python RPA bots for Excel-to-MySQL migration and operational reconciliation (-60% manual time).`,
         },
         {
-          company: 'Gi Group',
+          company: 'Gi Group · Bogotá',
           role: 'Automation Engineer',
-          period: 'October 2023 – March 2024',
-          description: `- Automated ETL extraction and loading processes using Python and MySQL for Power BI dashboards, cutting executive report generation time in half.
-- Developed Python scripts with structured logging and alerts to audit the consistency of financial data.`
-        }
+          period: 'Oct 2023 – Mar 2024',
+          description: `- Implemented Python & MySQL ETL pipelines feeding Power BI, cutting executive reporting time in half.`,
+        },
       ],
       projects: [
         {
-          title: 'Kairós Project: Biometric Access Automation',
-          tech_stack: 'Python, Pandas, ZKTeco API, MySQL, ETL',
-          description: 'Automation engine for extraction, transformation, and loading (ETL) of biometric data. Automatically validates schedules and anomalies, saving 12 days of manual administrative work per month.'
+          title: 'Kairós',
+          tech_stack: 'Python, Pandas, Excel ETL, PyInstaller',
+          description:
+            'Desktop .exe engine processing 50,000+ daily biometric logs and saving up to 12 manual days per month.',
         },
         {
-          title: 'Hermes Project: Automated Microsoft 365 Sync',
-          tech_stack: 'Python, n8n, Microsoft Graph API, Azure AD, OAuth2',
-          description: 'Hybrid automation ecosystem that synchronizes academic user data with Azure Active Directory in real time, executing bulk account provisioning and license management.'
-        }
-      ]
-    }
+          title: 'AI Homeserver & n8n Orchestrator',
+          tech_stack: 'n8n, Ollama CPU, PostgreSQL, Docker Compose, Cloudflare Tunnel',
+          description:
+            '9 autonomous workflows (Telegram, ATS job radar, M365 verification) running 24/7 with zero paid LLM APIs.',
+        },
+      ],
+    },
   },
   helpdesk: {
     es: {
-      title: 'Junior IT Support Specialist & SysAdmin | Cloud Identity (Azure AD & M365)',
-      bio: 'Especialista Junior en soporte TI y administración de sistemas con sólida experiencia en gestión de infraestructuras corporativas, soporte técnico integral (L1/L2) y administración centralizada de identidades en Microsoft 365 y Azure Active Directory para más de 500 usuarios. Experiencia en scripting con PowerShell, redes y mantenimiento preventivo.',
+      title: 'Soporte TI, Microsoft 365 y CloudOps | Linux, Docker y Redes',
+      bio: 'Especialista en Soporte TI (N1/N2), Microsoft 365 y CloudOps con 2.5 años de experiencia administrando identidades en Azure AD, resolviendo incidentes bajo SLA en ServiceNow/Jira y operando infraestructura Ubuntu Server, Docker Compose, Nginx y Cloudflare Zero Trust.',
       skills: [
-        { name: 'Soporte TI L1/L2', category: 'Soporte TI' },
-        { name: 'ServiceNow & Jira', category: 'Soporte TI' },
-        { name: 'M365 Admin Center', category: 'Soporte TI' },
-        { name: 'Azure Active Directory', category: 'Soporte TI' },
-        { name: 'Mantenimiento Hardware/Software', category: 'Soporte TI' },
-        { name: 'Redes (TCP/IP, DNS, VPN)', category: 'Soporte TI' },
-        { name: 'Atención al Usuario & SLAs', category: 'Soporte TI' },
-        { name: 'PowerShell Scripting', category: 'Lenguajes' },
-        { name: 'Python', category: 'Lenguajes' },
-        { name: 'SQL', category: 'Lenguajes' },
-        { name: 'Linux System Admin', category: 'DevOps & Tools' },
-        { name: 'Docker', category: 'DevOps & Tools' },
-        { name: 'Git & GitHub', category: 'DevOps & Tools' },
-        { name: 'SQL Server / MySQL', category: 'Bases de Datos' },
-        { name: 'Power BI', category: 'DevOps & Tools' }
+        { name: 'Soporte TI N1/N2', category: 'Soporte TI e Identidad' },
+        { name: 'ServiceNow', category: 'Soporte TI e Identidad' },
+        { name: 'Jira Service Desk', category: 'Soporte TI e Identidad' },
+        { name: 'Microsoft 365', category: 'Soporte TI e Identidad' },
+        { name: 'Azure AD', category: 'Soporte TI e Identidad' },
+        { name: 'SLAs / ITIL', category: 'Soporte TI e Identidad' },
+        { name: 'Ubuntu Server', category: 'CloudOps y Linux' },
+        { name: 'Docker Compose', category: 'CloudOps y Linux' },
+        { name: 'Nginx', category: 'CloudOps y Linux' },
+        { name: 'Cloudflare Zero Trust', category: 'CloudOps y Linux' },
+        { name: 'GitHub Actions', category: 'CloudOps y Linux' },
+        { name: 'TCP/IP, DNS, DHCP, VPN', category: 'Redes y Sistemas' },
+        { name: 'Windows / Linux', category: 'Redes y Sistemas' },
+        { name: 'Hardware / NAS', category: 'Redes y Sistemas' },
+        { name: 'PowerShell', category: 'Scripting y Datos' },
+        { name: 'Bash', category: 'Scripting y Datos' },
+        { name: 'Python / SQL', category: 'Scripting y Datos' },
+        { name: 'PostgreSQL / MySQL', category: 'Scripting y Datos' },
       ],
       experience: [
         {
-          company: 'Fundación Universitaria Horizonte',
-          role: 'IT Support & Helpdesk Specialist',
-          period: 'Julio 2025 – Actualidad',
-          description: `- Brindé soporte técnico integral L1/L2 a usuarios del campus, solucionando fallas de hardware, sistemas operativos Windows/Linux y software corporativo.
-- Administré el ciclo de vida de identidades: altas, bajas, licencias y accesos de más de 500 usuarios en Microsoft 365 y Azure Active Directory.
-- Resolví más de 100 incidentes mensuales registrados en ServiceNow y Jira Service Desk, cumpliendo de manera consistente con los SLAs en un 95%+.
-- Realicé el diagnóstico de redes (cableado estructurado, Wi-Fi, VPN, DNS, DHCP) asegurando la conectividad de los laboratorios y dependencias universitarias.`
+          company: 'Fundación Universitaria Horizonte · Bogotá',
+          role: 'Soporte TI, Mesa de Ayuda y Administración M365',
+          period: 'Jul 2025 – Mar 2026',
+          description: `- Resolví 100+ incidentes mensuales N1/N2 en ServiceNow y Jira Service Desk manteniendo cumplimiento SLA superior al 95%.
+- Administré el ciclo de vida, licencias y accesos de 500+ usuarios en Microsoft 365 y Azure Active Directory.
+- Diagnostiqué redes cableadas, Wi-Fi, VPN, DNS y DHCP en laboratorios y dependencias académicas.`,
         },
         {
-          company: 'Freelance',
-          role: 'Support & IT Consultant',
-          period: 'Abril 2024 – Actualidad',
-          description: `- Asistencia técnica remota y presencial para el diagnóstico de fallas de hardware/software, optimización de sistemas operativos y eliminación de malware.
-- Configuración, cableado y mantenimiento preventivo de redes locales (Wi-Fi, routers, switches) y dispositivos de almacenamiento (NAS/Servidores locales).
-- Documentación técnica de incidentes frecuentes y guías de autoayuda para usuarios finales.`
+          company: 'Freelance · Remoto',
+          role: 'Consultor TI y CloudOps',
+          period: 'Abr 2024 – Actualidad',
+          description: `- Operé stack Ubuntu Server con Docker Compose, Nginx Alpine, PostgreSQL, Redis y Cloudflare Tunnel sin puertos expuestos.
+- Configuré redes LAN/Wi-Fi, routers, switches, NAS y guías técnicas de resolución para usuarios finales.`,
         },
         {
-          company: 'Gi Group',
-          role: 'IT Support / Operations',
-          period: 'Octubre 2023 – Marzo 2024',
-          description: `- Soporte operativo y diagnóstico técnico inicial de errores de sincronización y conectividad de bases de datos.
-- Mantenimiento y auditoría periódica de logs de sistemas y copias de seguridad de datos de red.`
-        }
+          company: 'Gi Group · Bogotá',
+          role: 'Soporte Operativo TI',
+          period: 'Oct 2023 – Mar 2024',
+          description: `- Audité logs de sincronización, conectividad de bases de datos y copias de seguridad periódicas en red.`,
+        },
       ],
       projects: [
         {
-          title: 'Mesa de Ayuda TI & Gestión de Activos Informáticos',
-          tech_stack: 'ServiceNow, Jira Service Desk, Active Directory, Redes, Windows/Linux',
-          description: 'Implementación y optimización de flujos de trabajo de soporte técnico. Centralizó el inventariado de equipos informáticos de la universidad y mejoró el tiempo de respuesta a incidentes bajo métricas ITIL.'
-        }
-      ]
+          title: 'Homeserver Zero Trust',
+          tech_stack: 'Ubuntu Server, Docker Compose, Nginx, PostgreSQL, Cloudflare Tunnel',
+          description:
+            'Despliegue continuo de portafolio, APIs y n8n con 0 puertos abiertos en el router y 0 fallos systemd.',
+        },
+        {
+          title: 'Mesa de Ayuda TI y Activos',
+          tech_stack: 'ServiceNow, Jira Service Desk, Active Directory, Redes',
+          description:
+            'Centralización del inventario de equipos y mejora de tiempos de respuesta bajo métricas ITIL.',
+        },
+      ],
     },
     en: {
-      title: 'Junior IT Support Specialist & SysAdmin | Cloud Identity (Azure AD & M365)',
-      bio: 'Junior IT Support Specialist & Systems Administrator with solid experience managing corporate IT infrastructures, comprehensive Tier 1/2 technical support, and centralized identity administration in Microsoft 365 and Azure Active Directory for 500+ users. Experienced in PowerShell scripting, networking, and preventive maintenance.',
+      title: 'IT Support, Microsoft 365 & CloudOps | Linux, Docker & Networking',
+      bio: 'IT Support (L1/L2), Microsoft 365, and CloudOps Specialist with 2.5 years of experience managing Azure AD identities, resolving ServiceNow/Jira tickets under SLA, and operating Ubuntu Server, Docker Compose, Nginx, and Cloudflare Zero Trust stacks.',
       skills: [
-        { name: 'IT Support L1/L2', category: 'IT Support' },
-        { name: 'ServiceNow & Jira', category: 'IT Support' },
-        { name: 'M365 Admin Center', category: 'IT Support' },
-        { name: 'Azure Active Directory', category: 'IT Support' },
-        { name: 'Hardware/Software Maintenance', category: 'IT Support' },
-        { name: 'Networking (TCP/IP, DNS, VPN)', category: 'IT Support' },
-        { name: 'User Support & SLAs', category: 'IT Support' },
-        { name: 'PowerShell Scripting', category: 'Languages' },
-        { name: 'Python', category: 'Languages' },
-        { name: 'SQL', category: 'Languages' },
-        { name: 'Linux System Admin', category: 'DevOps & Tools' },
-        { name: 'Docker', category: 'DevOps & Tools' },
-        { name: 'Git & GitHub', category: 'DevOps & Tools' },
-        { name: 'SQL Server / MySQL', category: 'Databases' },
-        { name: 'Power BI', category: 'DevOps & Tools' }
+        { name: 'IT Support L1/L2', category: 'IT Support & Identity' },
+        { name: 'ServiceNow / Jira', category: 'IT Support & Identity' },
+        { name: 'Microsoft 365 / Azure AD', category: 'IT Support & Identity' },
+        { name: 'SLAs / ITIL', category: 'IT Support & Identity' },
+        { name: 'Ubuntu Server / Docker Compose', category: 'CloudOps & Linux' },
+        { name: 'Nginx / Cloudflare Zero Trust', category: 'CloudOps & Linux' },
+        { name: 'TCP/IP, DNS, DHCP, VPN', category: 'Networking & Systems' },
+        { name: 'PowerShell / Bash / Python / SQL', category: 'Scripting & Data' },
       ],
       experience: [
         {
-          company: 'Fundación Universitaria Horizonte',
-          role: 'IT Support & Helpdesk Specialist',
-          period: 'July 2025 – Present',
-          description: `- Provided comprehensive L1/L2 technical support to campus users, resolving hardware failures, Windows/Linux OS issues, and office software errors.
-- Managed the user identity life cycle: onboarding, offboarding, licensing, and access for 500+ users in Microsoft 365 and Azure Active Directory.
-- Resolved over 100 monthly tickets logged in ServiceNow and Jira Service Desk, consistently meeting and exceeding SLA targets by 95%+.
-- Diagnosed and resolved local network connectivity issues (structured cabling, Wi-Fi, VPN, DNS, DHCP) for university labs and departments.`
+          company: 'Fundación Universitaria Horizonte · Bogotá',
+          role: 'IT Support, Helpdesk & M365 Administrator',
+          period: 'Jul 2025 – Mar 2026',
+          description: `- Resolved 100+ monthly L1/L2 tickets in ServiceNow and Jira Service Desk with 95%+ SLA compliance.
+- Managed lifecycle, licenses, and access for 500+ users in Microsoft 365 and Azure Active Directory.
+- Troubleshot wired LAN, Wi-Fi, VPN, DNS, and DHCP across university labs and departments.`,
         },
         {
-          company: 'Freelance',
-          role: 'Support & IT Consultant',
-          period: 'April 2024 – Present',
-          description: `- Provided remote and on-site technical assistance for hardware/software troubleshooting, OS optimization, and malware removal.
-- Configured, wired, and performed preventive maintenance on local networks (Wi-Fi, routers, switches) and local storage devices (NAS/Local servers).
-- Created technical documentation of common incidents and self-help guides for end-users.`
+          company: 'Freelance · Remote',
+          role: 'IT Consultant & CloudOps',
+          period: 'Apr 2024 – Present',
+          description: `- Operated Ubuntu Server stack with Docker Compose, Nginx Alpine, PostgreSQL, Redis, and Cloudflare Tunnel with zero open router ports.
+- Configured LAN/Wi-Fi, routers, switches, NAS, and end-user troubleshooting guides.`,
         },
         {
-          company: 'Gi Group',
-          role: 'IT Support / Operations',
-          period: 'October 2023 – March 2024',
-          description: `- Provided operational support and initial technical troubleshooting of synchronization errors and database connectivity issues.
-- Maintained and regularly audited system logs and network data backups.`
-        }
+          company: 'Gi Group · Bogotá',
+          role: 'IT Operations Support',
+          period: 'Oct 2023 – Mar 2024',
+          description: `- Audited sync logs, database connectivity, and recurring network backups.`,
+        },
       ],
       projects: [
         {
-          title: 'IT Helpdesk & Asset Management System',
-          tech_stack: 'ServiceNow, Jira Service Desk, Active Directory, Networking, Windows/Linux',
-          description: 'Implementation and optimization of support desk workflows. Centralized university computer asset inventory and enhanced incident response times under ITIL best practices.'
-        }
-      ]
-    }
-  }
+          title: 'Zero Trust Homeserver',
+          tech_stack: 'Ubuntu Server, Docker Compose, Nginx, PostgreSQL, Cloudflare Tunnel',
+          description:
+            'Continuous deployment of portfolio, APIs, and n8n with zero open ports and zero systemd failures.',
+        },
+        {
+          title: 'IT Helpdesk & Asset Management',
+          tech_stack: 'ServiceNow, Jira Service Desk, Active Directory, Networking',
+          description:
+            'Centralized hardware inventory and improved incident response times under ITIL practices.',
+        },
+      ],
+    },
+  },
 };
