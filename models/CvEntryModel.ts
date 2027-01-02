@@ -120,10 +120,10 @@ function mergeExperiencesForGeneral(entries: CvEntryRow[]) {
     if (!grouped.has(key)) {
       const roleTitle =
         row.organization === 'Fundación Universitaria Horizonte'
-          ? 'Desarrollador Fullstack, Automatización IA y Soporte TI'
+          ? 'Desarrollador Fullstack, Automatización y Soporte TI'
           : row.organization === 'Freelance'
-            ? 'Desarrollador Fullstack, Python/n8n y CloudOps'
-            : 'Ingeniero de Automatización, Integraciones y Soporte TI';
+            ? 'Desarrollador Web y Automatización'
+            : 'Integración de Datos y Soporte TI';
       grouped.set(key, {
         role: roleTitle,
         company: [row.organization, row.location].filter(Boolean).join(' · '),
@@ -134,8 +134,8 @@ function mergeExperiencesForGeneral(entries: CvEntryRow[]) {
       });
     }
     const bucket = grouped.get(key)!;
-    // Toma los 2 logros más fuertes por área en Horizonte/Freelance para mantener 1 página limpia
-    const limitPerArea = row.organization === 'Fundación Universitaria Horizonte' ? 2 : 1;
+    // En el CV Integral conserva 1 logro de mayor impacto por área para lectura clara y aireada
+    const limitPerArea = 1;
     let added = 0;
     for (const h of row.highlights) {
       if (!bucket.seen.has(h) && added < limitPerArea) {
@@ -159,64 +159,28 @@ function mergeSkillsForGeneral(entries: CvEntryRow[]) {
   const mapGroupName = (title: string) => {
     const lower = title.toLowerCase();
     if (lower.includes('lenguaje')) return 'Lenguajes';
-    if (lower.includes('frontend')) return 'Frontend';
-    if (lower.includes('backend')) return 'Backend';
-    if (lower.includes('etl') || lower.includes('ia') || lower.includes('automatización')) {
-      return 'Datos, ETL e IA';
-    }
-    if (lower.includes('soporte') || lower.includes('red')) return 'Soporte TI y Redes';
-    return 'Bases de Datos y CloudOps';
+    if (lower.includes('web') || lower.includes('frontend') || lower.includes('backend')) return 'Desarrollo web';
+    if (lower.includes('automat')) return 'Datos y automatización';
+    return 'Soporte y servidores';
   };
 
-  const order = [
-    'Lenguajes',
-    'Frontend',
-    'Backend',
-    'Datos, ETL e IA',
-    'Bases de Datos y CloudOps',
-    'Soporte TI y Redes',
-  ];
+  const order = ['Lenguajes', 'Desarrollo web', 'Datos y automatización', 'Soporte y servidores'];
   const buckets = new Map<string, string[]>();
-  const seenPerBucket = new Map<string, Set<string>>();
-  const languageSet = new Set<string>();
+  const seenGlobal = new Set<string>();
+  const maxPerGroup = 7;
 
   const pushTag = (group: string, rawTag: string) => {
     const tag = rawTag.trim();
     if (!tag) return;
     const norm = tag.toLowerCase();
-    // Evita repetir variantes redundantes en el CV integral
-    if (group === 'Lenguajes' && norm === 'javascript' && languageSet.has('javascript (es6+)')) {
-      return;
-    }
-    if (group === 'Bases de Datos y CloudOps' && norm === 'mysql' && seenPerBucket.get(group)?.has('mysql/mariadb')) {
-      return;
-    }
-    if (group === 'Bases de Datos y CloudOps' && norm === 'docker' && seenPerBucket.get(group)?.has('docker compose')) {
-      return;
-    }
-    if (!buckets.has(group)) {
-      buckets.set(group, []);
-      seenPerBucket.set(group, new Set<string>());
-    }
-    const seen = seenPerBucket.get(group)!;
-    if (seen.has(norm)) return;
-    seen.add(norm);
-    buckets.get(group)!.push(tag);
-    if (group === 'Lenguajes') languageSet.add(norm);
+    if (!buckets.has(group)) buckets.set(group, []);
+    const list = buckets.get(group)!;
+    if (seenGlobal.has(norm) || list.length >= maxPerGroup) return;
+    seenGlobal.add(norm);
+    list.push(tag);
   };
 
   for (const row of skillRows) {
-    if (row.title.toLowerCase().includes('scripting')) {
-      for (const tag of row.tags) {
-        const lower = tag.toLowerCase();
-        if (['postgresql', 'mysql', 'mysql/mariadb', 'sqlite', 'sql server', 'redis'].includes(lower)) {
-          pushTag('Bases de Datos y CloudOps', tag);
-        } else {
-          pushTag('Lenguajes', tag);
-        }
-      }
-      continue;
-    }
     const target = mapGroupName(row.title);
     row.tags.forEach((tag) => pushTag(target, tag));
   }
@@ -227,7 +191,7 @@ function mergeSkillsForGeneral(entries: CvEntryRow[]) {
 }
 
 /**
- * Fusiona proyectos destacados evitando duplicar el Homeserver entre áreas.
+ * Fusiona proyectos destacados manteniendo los 3 de mayor impacto sin duplicados.
  */
 function mergeProjectsForGeneral(entries: CvEntryRow[]) {
   const rows = entries
@@ -237,18 +201,18 @@ function mergeProjectsForGeneral(entries: CvEntryRow[]) {
   const seen = new Set<string>();
   const out: { name: string; stack: string; desc: string; url: string | null }[] = [];
   for (const row of rows) {
-    const normalized = row.title.toLowerCase().includes('homeserver')
-      ? 'homeserver'
+    const normalized = row.title.toLowerCase().includes('servidor') || row.title.toLowerCase().includes('homeserver')
+      ? 'servidor'
       : row.title.toLowerCase();
     if (seen.has(normalized)) continue;
     seen.add(normalized);
     out.push({
-      name: normalized === 'homeserver' ? 'Homeserver IA & Zero Trust' : row.title,
-      stack: row.tags.join(', '),
+      name: normalized === 'servidor' ? 'Servidor propio y automatización' : row.title,
+      stack: row.tags.slice(0, 4).join(', '),
       desc: row.summary || '',
       url: row.url || null,
     });
-    if (out.length >= 4) break;
+    if (out.length >= 3) break;
   }
   return out;
 }

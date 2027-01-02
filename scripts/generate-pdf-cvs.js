@@ -472,7 +472,7 @@ const commonEducation = [
   {
     institution: 'Servicio Nacional de Aprendizaje (SENA)',
     degree: 'Tecnólogo en Análisis y Desarrollo de Software',
-    period: '2024 – 2026',
+    period: '2025 – 2027',
   },
 ];
 
