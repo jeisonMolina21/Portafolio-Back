@@ -217,11 +217,20 @@ export function buildAtsPdf(cvData: any): Promise<Buffer> {
         doc
           .font('Helvetica-Bold')
           .fontSize(compact ? 9 : 9.4)
-          .fillColor(COLOR_DARK)
-          .text(stack ? `${name}  ·  ` : name, MARGIN_X, doc.y, {
-            continued: Boolean(stack),
-            width: CONTENT_WIDTH,
-          });
+          .fillColor(proj.url ? COLOR_LINK : COLOR_DARK);
+        const nameLabel = stack ? `${name}  ·  ` : name;
+        const projTitleY = doc.y;
+        const nameW = doc.widthOfString(name);
+        doc.text(nameLabel, MARGIN_X, projTitleY, {
+          continued: Boolean(stack),
+          width: CONTENT_WIDTH,
+        });
+        if (proj.url) {
+          const safeUrl = String(proj.url).startsWith('http')
+            ? String(proj.url)
+            : `https://${proj.url}`;
+          doc.link(MARGIN_X, projTitleY, nameW, 11, safeUrl);
+        }
         if (stack) {
           doc
             .font('Helvetica')
@@ -298,7 +307,7 @@ export function buildAtsPdf(cvData: any): Promise<Buffer> {
           .font('Helvetica-Bold')
           .fontSize(compact ? 8.9 : 9.4)
           .fillColor(COLOR_DARK)
-          .text(parsed.degree, MARGIN_X, yStart, { width: CONTENT_WIDTH - 95, lineBreak: false });
+          .text(parsed.degree, MARGIN_X, yStart, { width: CONTENT_WIDTH - 110, lineBreak: false });
         if (parsed.period) {
           doc
             .font('Helvetica')
