@@ -191,28 +191,51 @@ function mergeSkillsForGeneral(entries: CvEntryRow[]) {
 }
 
 /**
- * Fusiona proyectos destacados manteniendo los 3 de mayor impacto sin duplicados.
+ * Fusiona proyectos de las 3 áreas en el CV Integral (web + automatización/IA + infraestructura),
+ * evitando duplicar variantes del mismo sistema.
  */
 function mergeProjectsForGeneral(entries: CvEntryRow[]) {
-  const rows = entries
-    .filter((e) => e.section_type === 'proyecto')
-    .sort((a, b) => a.sort_order - b.sort_order);
+  const priorityKeys = [
+    'proj_fs_marketify',
+    'proj_fs_corecredential',
+    'proj_fs_guamal',
+    'proj_auto_kairos',
+    'proj_auto_n8n',
+    'proj_cloud_homeserver',
+  ];
+  const rows = entries.filter((e) => e.section_type === 'proyecto');
+  const byKey = new Map(rows.map((r) => [r.entry_key, r]));
+  const ordered: CvEntryRow[] = [];
+
+  for (const key of priorityKeys) {
+    const found = byKey.get(key);
+    if (found) ordered.push(found);
+  }
+  // Añade cualquier proyecto adicional activo creado posteriormente vía BD
+  for (const row of rows.sort((a, b) => a.sort_order - b.sort_order)) {
+    if (priorityKeys.includes(row.entry_key)) continue;
+    ordered.push(row);
+  }
 
   const seen = new Set<string>();
   const out: { name: string; stack: string; desc: string; url: string | null }[] = [];
-  for (const row of rows) {
-    const normalized = row.title.toLowerCase().includes('servidor') || row.title.toLowerCase().includes('homeserver')
-      ? 'servidor'
-      : row.title.toLowerCase();
+  for (const row of ordered) {
+    const lower = row.title.toLowerCase();
+    const normalized =
+      lower.includes('servidor') || lower.includes('homeserver')
+        ? 'homeserver'
+        : lower.includes('portafolio') || lower.includes('plataforma web y despliegue')
+          ? 'portafolio'
+          : lower;
     if (seen.has(normalized)) continue;
     seen.add(normalized);
     out.push({
-      name: normalized === 'servidor' ? 'Servidor propio y automatización' : row.title,
+      name: row.title,
       stack: row.tags.slice(0, 4).join(', '),
       desc: row.summary || '',
       url: row.url || null,
     });
-    if (out.length >= 3) break;
+    if (out.length >= 6) break;
   }
   return out;
 }
