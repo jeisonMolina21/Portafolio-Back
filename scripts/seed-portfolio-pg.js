@@ -1137,25 +1137,25 @@ const CV_ENTRIES_SEED = [
     url: 'https://portafolio.markivo.site',
     sort_order: 1,
   },
-  // Sobre mí unificado (une todas las áreas)
+  // Sobre mí unificado (une todas las áreas con métricas + ATS keywords)
   {
     entry_key: 'sobre_mi_general',
     role_scope: 'general',
     section_type: 'sobre_mi',
     title: 'Desarrollador Full Stack, Automatización IA (n8n) y CloudOps',
     summary:
-      'Desarrollador con 2.5 años de experiencia integrando tres frentes: aplicaciones web y APIs REST tipadas (React 19, Astro, Fastify 5, Express, PostgreSQL, MySQL, SQLite), automatización ETL/RPA e IA local (Python, Pandas, n8n, Ollama CPU, Microsoft Graph API) y Soporte TI N1/N2 e infraestructura autohospedada (Ubuntu Server, Docker Compose, Nginx, Cloudflare Zero Trust, Microsoft 365).',
+      'Desarrollador Full Stack, Automatización IA y CloudOps con 2.5 años de experiencia entregando plataformas en producción (+5.000 usuarios), pipelines ETL/RPA (+50.000 marcas/día, hasta 12 días/mes ahorrados) e infraestructura Docker Zero Trust (19 contenedores, 0 puertos WAN, $0/mes en inferencia). Stack: React 19, Astro, Fastify 5, TypeScript, Python, Pandas, n8n, Ollama CPU, PostgreSQL, MySQL, Microsoft 365 y ServiceNow.',
     url: '/cv-general.pdf',
     sort_order: 1,
   },
-  // Sobre mí por perfil
+  // Sobre mí por perfil (posicionamiento directo + impacto verificable)
   {
     entry_key: 'sobre_mi_fullstack',
     role_scope: 'fullstack',
     section_type: 'sobre_mi',
     title: 'Desarrollador Full Stack | React 19, Astro, Fastify 5 y SQL',
     summary:
-      'Desarrollador Full Stack con 2.5 años de experiencia construyendo aplicaciones web y APIs REST tipadas con React 19, Astro, Node.js (Fastify 5 y Express), TypeScript, PostgreSQL, MySQL y SQLite. Enfocado en arquitectura limpia, validación con Zod, seguridad JWT/OAuth2 y despliegues en Docker.',
+      'Desarrollador Full Stack (TypeScript, React 19, Astro, Node.js/Fastify 5, Express, PostgreSQL, MySQL) con 2.5 años diseñando aplicaciones web y APIs REST tipadas en producción para +5.000 usuarios. Orientado a contratos estrictos con Zod, seguridad JWT/RBAC/OAuth 2.0, rendimiento SQL (-40% a -60% latencia) y despliegue continuo en Docker.',
     url: '/cv-fullstack.pdf',
     sort_order: 1,
   },
@@ -1163,9 +1163,9 @@ const CV_ENTRIES_SEED = [
     entry_key: 'sobre_mi_automation',
     role_scope: 'automation',
     section_type: 'sobre_mi',
-    title: 'Desarrollador Python y Automatización | ETL, RPA, n8n e IA local',
+    title: 'Ingeniero Python y Automatización IA | ETL, RPA, n8n y Ollama',
     summary:
-      'Desarrollador Python y especialista en automatización con 2.5 años de experiencia creando pipelines ETL masivos, bots RPA y workflows autónomos en n8n con PostgreSQL, Microsoft Graph API e inferencia local en Ollama sin costos de API.',
+      'Ingeniero Python y Especialista en Automatización IA con 2.5 años construyendo pipelines ETL masivos (+50.000 registros/día, 99.8% de integridad), bots RPA y 6 workflows activos en n8n (129 nodos) con PostgreSQL, Microsoft Graph API e inferencia local en Ollama CPU ($0/mes en tokens). Enfocado en eliminar tareas manuales (-60% a -70% tiempo operativo).',
     url: '/cv-automation.pdf',
     sort_order: 1,
   },
@@ -1173,13 +1173,13 @@ const CV_ENTRIES_SEED = [
     entry_key: 'sobre_mi_cloud',
     role_scope: 'cloud',
     section_type: 'sobre_mi',
-    title: 'Soporte TI, Microsoft 365 y CloudOps | Linux, Docker y Redes',
+    title: 'Soporte TI N1/N2, Microsoft 365 y CloudOps | Linux, Docker y Redes',
     summary:
-      'Especialista en Soporte TI (N1/N2), Microsoft 365 y CloudOps con 2.5 años de experiencia administrando identidades en Azure AD, resolviendo incidentes bajo SLA en ServiceNow/Jira y operando infraestructura Ubuntu Server, Docker Compose, Nginx y Cloudflare Zero Trust.',
+      'Especialista en Soporte TI N1/N2, Microsoft 365 y CloudOps con 2.5 años resolviendo +100 incidentes/mes bajo SLA >95% (ServiceNow, Jira, ITIL), administrando +500 identidades en Azure AD y operando Ubuntu Server (19 contenedores Docker, Nginx, PostgreSQL 16, MariaDB) expuesto por Cloudflare Zero Trust con 0 puertos WAN abiertos.',
     url: '/cv-helpdesk.pdf',
     sort_order: 1,
   },
-  // Experiencia laboral: Fullstack (bullets optimizados X-Y-Z / ATS)
+  // Experiencia laboral: Fullstack (fórmula X-Y-Z, impacto al inicio)
   {
     entry_key: 'exp_horizonte_fullstack',
     role_scope: 'fullstack',
@@ -1192,9 +1192,9 @@ const CV_ENTRIES_SEED = [
     end_date: '2026-03-31',
     is_current: false,
     highlights: [
-      'Arquitecté la plataforma institucional de carnetización digital (React, Node.js/Express, PostgreSQL/MySQL) con JWT y RBAC para +5.000 usuarios, centralizando emisión y validación QR.',
-      'Integré Microsoft Graph API y Azure AD mediante APIs REST seguras, automatizando el alta y sincronización de +500 cuentas institucionales.',
-      'Optimicé vistas y consultas críticas en PostgreSQL/MySQL, reduciendo la latencia de respuesta en un 40%.',
+      'Digitalicé la carnetización QR de +5.000 usuarios arquitectando la plataforma web institucional (React, Node.js/Express, PostgreSQL/MySQL) con JWT y control RBAC.',
+      'Eliminé el alta manual de +500 cuentas institucionales integrando APIs REST seguras con Microsoft Graph API y Azure AD bajo OAuth 2.0.',
+      'Reduje en 40% la latencia de consultas críticas en PostgreSQL/MySQL optimizando vistas, índices compuestos y endpoints de lectura.',
     ],
     tags: ['React', 'Node.js', 'Express', 'PostgreSQL', 'JWT', 'RBAC', 'Microsoft Graph API'],
     sort_order: 1,
@@ -1211,9 +1211,9 @@ const CV_ENTRIES_SEED = [
     end_date: null,
     is_current: true,
     highlights: [
-      'Desarrollé Marketify (React 19, TypeScript, Fastify 5, Prisma, SQLite, Zod) entregando 10 rutas REST tipadas y documentadas en OpenAPI/Swagger.',
-      'Construí CoreCredential (SaaS multi-tenant de carnets QR con Express, Sequelize, MySQL y Mercado Pago) y Guamal Villa MCJ (reservas de cabañas bioclimáticas en Astro 7 + Fastify 5 + móvil).',
-      'Diseñé índices y procedimientos almacenados en SQL, acelerando reportes operativos en un 60%.',
+      'Aceleré reportes operativos en 60% diseñando índices y procedimientos almacenados SQL sobre esquemas relacionales normalizados en producción.',
+      'Entregué Marketify (React 19, TypeScript, Fastify 5, Prisma, SQLite, Zod) con 10 rutas REST tipadas, RBAC, webhooks y documentación viva en OpenAPI/Swagger.',
+      'Lancé CoreCredential (SaaS multi-tenant de carnets QR con Express, Sequelize, MySQL y Mercado Pago) y Guamal Villa MCJ (reservas de cabañas bioclimáticas en Astro 7 + Fastify 5 + móvil + concierge IA).',
     ],
     tags: ['React 19', 'Astro 7', 'Fastify 5', 'TypeScript', 'Prisma', 'Zod', 'MySQL', 'SQLite'],
     sort_order: 2,
@@ -1230,12 +1230,12 @@ const CV_ENTRIES_SEED = [
     end_date: '2024-03-31',
     is_current: false,
     highlights: [
-      'Implementé integraciones en Python y SQL con logging estructurado para sincronización empresarial, elevando la estabilidad de lotes en un 30%.',
+      'Incrementé en 30% la estabilidad de sincronización por lotes desarrollando integraciones en Python y SQL con logging estructurado y manejo determinista de errores.',
     ],
     tags: ['Python', 'SQL', 'Logs', 'Integraciones'],
     sort_order: 3,
   },
-  // Experiencia laboral: IA y n8n (bullets optimizados X-Y-Z / ATS)
+  // Experiencia laboral: IA y n8n (fórmula X-Y-Z, impacto al inicio)
   {
     entry_key: 'exp_horizonte_automation',
     role_scope: 'automation',
@@ -1248,9 +1248,9 @@ const CV_ENTRIES_SEED = [
     end_date: '2026-03-31',
     is_current: false,
     highlights: [
-      'Construí pipelines ETL en Python y Pandas (Kairós) para conciliar +50.000 marcas biométricas diarias con 99.8% de integridad, ahorrando hasta 12 días manuales al mes.',
-      'Automaticé el aprovisionamiento de +500 identidades M365/Azure AD con n8n, Python y Microsoft Graph API, eliminando el 70% de validaciones manuales.',
-      'Orquesté sub-workflows asíncronos en n8n con OAuth 2.0 para generar y enviar reportes académicos programados.',
+      'Ahorré hasta 12 días manuales al mes conciliando +50.000 marcas biométricas diarias con 99.8% de integridad mediante el motor ETL Kairós (Python, Pandas, .exe PyInstaller).',
+      'Eliminé 70% de validaciones manuales de identidad automatizando el ciclo de vida de +500 cuentas M365/Azure AD con n8n, Python y Microsoft Graph API.',
+      'Automaticé la generación y trazabilidad de reportes académicos orquestando sub-workflows asíncronos en n8n con OAuth 2.0 y borradores en Outlook.',
     ],
     tags: ['Python', 'Pandas', 'n8n', 'Microsoft Graph API', 'ETL', 'Azure AD'],
     sort_order: 1,
@@ -1267,8 +1267,8 @@ const CV_ENTRIES_SEED = [
     end_date: null,
     is_current: true,
     highlights: [
-      'Desplegué un homeserver IA (Ubuntu 8 vCPU / 14 GiB RAM, Docker Compose, n8n, PostgreSQL, Ollama CPU) con 6 workflows activos (129 nodos, 12 documentados), 4 modelos locales y 0 errores DLQ a $0/mes en tokens.',
-      'Automatizo búsqueda laboral con deduplicación en PostgreSQL (158 vacantes registradas en sent_jobs) y bots RPA en Python que reducen en 60% el tiempo operativo.',
+      'Llevé a $0/mes el costo de inferencia IA operando 6 workflows activos en n8n (129 nodos; 12 documentados), 4 modelos Ollama CPU y 0 errores DLQ en Ubuntu Server (8 vCPU / 14 GiB RAM) con PostgreSQL 16.',
+      'Reduje en 60% el tiempo operativo de conciliación y búsqueda laboral con bots RPA en Python y un agente Telegram deduplicado (158 vacantes en sent_jobs).',
     ],
     tags: ['n8n', 'Ollama', 'PostgreSQL', 'Docker Compose', 'Python', 'RPA'],
     sort_order: 2,
@@ -1285,12 +1285,12 @@ const CV_ENTRIES_SEED = [
     end_date: '2024-03-31',
     is_current: false,
     highlights: [
-      'Automaticé flujos ETL en Python y MySQL para alimentar tableros Power BI, reduciendo en 50% el tiempo de generación de reportes ejecutivos.',
+      'Reduje en 50% el tiempo de entrega de tableros ejecutivos en Power BI automatizando pipelines ETL en Python y MySQL con auditoría de consistencia.',
     ],
     tags: ['Python', 'MySQL', 'ETL', 'Power BI'],
     sort_order: 3,
   },
-  // Experiencia laboral: Soporte TI, M365 y CloudOps (bullets optimizados X-Y-Z / ATS)
+  // Experiencia laboral: Soporte TI, M365 y CloudOps (fórmula X-Y-Z, impacto al inicio)
   {
     entry_key: 'exp_horizonte_cloud',
     role_scope: 'cloud',
@@ -1303,9 +1303,9 @@ const CV_ENTRIES_SEED = [
     end_date: '2026-03-31',
     is_current: false,
     highlights: [
-      'Resolví +100 incidentes mensuales N1/N2 en ServiceNow y Jira Service Desk bajo prácticas ITIL, sosteniendo SLA superior al 95%.',
-      'Administré el ciclo de vida, licencias y accesos de +500 cuentas en Microsoft 365 y Azure Active Directory.',
-      'Diagnostiqué y aseguré redes LAN, Wi-Fi, VPN, DNS y DHCP en laboratorios y dependencias académicas.',
+      'Sostuve cumplimiento SLA superior al 95% resolviendo +100 incidentes mensuales N1/N2 en ServiceNow y Jira Service Desk bajo prácticas ITIL.',
+      'Centralicé licencias, permisos y altas/bajas de +500 cuentas en Microsoft 365 y Azure Active Directory con trazabilidad completa.',
+      'Aseguré la continuidad de laboratorios y dependencias diagnosticando redes LAN, Wi-Fi, VPN, DNS y DHCP.',
     ],
     tags: ['ServiceNow', 'Jira', 'Microsoft 365', 'Azure AD', 'Redes', 'ITIL'],
     sort_order: 1,
@@ -1322,8 +1322,8 @@ const CV_ENTRIES_SEED = [
     end_date: null,
     is_current: true,
     highlights: [
-      'Opero un stack Ubuntu Server (8 vCPU / 14 GiB RAM) con 19 contenedores Docker (PostgreSQL 16, MariaDB, Nginx, n8n, Ollama, Typebot, Nextcloud, BentoPDF) expuesto vía Cloudflare Zero Trust con 0 puertos WAN abiertos.',
-      'Configuro redes LAN/Wi-Fi, routers, switches, NAS y documentación técnica de soporte para usuarios finales.',
+      'Eliminé el 100% de puertos WAN expuestos operando 19 contenedores Docker en Ubuntu Server (8 vCPU / 14 GiB RAM: PostgreSQL 16, MariaDB, Nginx, n8n, Ollama, Typebot, Nextcloud, BentoPDF) vía Cloudflare Zero Trust con auto-deploy git-sync.',
+      'Desplegué y documenté redes LAN/Wi-Fi, routers, switches, NAS y guías rápidas reduciendo soporte recurrente para usuarios finales.',
     ],
     tags: ['Ubuntu Server', 'Docker Compose', 'Nginx', 'Cloudflare Tunnel', 'LAN/Wi-Fi', 'NAS'],
     sort_order: 2,
@@ -1340,7 +1340,7 @@ const CV_ENTRIES_SEED = [
     end_date: '2024-03-31',
     is_current: false,
     highlights: [
-      'Audité logs de sincronización, conectividad de bases de datos y copias de seguridad periódicas en red para asegurar continuidad operativa.',
+      'Protegí la continuidad operativa auditando logs de sincronización, conectividad de bases de datos y copias de seguridad periódicas en red.',
     ],
     tags: ['Logs', 'Backups', 'Bases de datos', 'Redes'],
     sort_order: 3,
@@ -1374,28 +1374,28 @@ const CV_ENTRIES_SEED = [
     summary: 'Ciclo de vida del software, desarrollo web, pruebas y modelado relacional.',
     sort_order: 2,
   },
-  // Habilidades agrupadas por área
+  // Habilidades agrupadas por área (keywords ATS reales)
   { entry_key: 'skill_fs_lenguajes', role_scope: 'fullstack', section_type: 'habilidad', title: 'Lenguajes', tags: ['TypeScript', 'JavaScript (ES6+)', 'Python', 'SQL'], sort_order: 1 },
   { entry_key: 'skill_fs_frontend', role_scope: 'fullstack', section_type: 'habilidad', title: 'Frontend', tags: ['React 19', 'Astro 6/7', 'Next.js', 'Tailwind CSS 4', 'HTML5', 'CSS3'], sort_order: 2 },
-  { entry_key: 'skill_fs_backend', role_scope: 'fullstack', section_type: 'habilidad', title: 'Backend', tags: ['Node.js', 'Fastify 5', 'Express', 'REST APIs', 'Zod', 'Prisma', 'Sequelize', 'JWT', 'OAuth 2.0'], sort_order: 3 },
+  { entry_key: 'skill_fs_backend', role_scope: 'fullstack', section_type: 'habilidad', title: 'Backend', tags: ['Node.js', 'Fastify 5', 'Express', 'REST APIs', 'Zod', 'Prisma', 'Sequelize', 'JWT', 'RBAC', 'OAuth 2.0', 'OpenAPI/Swagger'], sort_order: 3 },
   { entry_key: 'skill_fs_datos', role_scope: 'fullstack', section_type: 'habilidad', title: 'Datos y DevOps', tags: ['PostgreSQL', 'MySQL/MariaDB', 'SQLite', 'SQL Server', 'Docker', 'Nginx', 'Git', 'Linux'], sort_order: 4 },
 
   { entry_key: 'skill_auto_lenguajes', role_scope: 'automation', section_type: 'habilidad', title: 'Lenguajes', tags: ['Python', 'SQL', 'TypeScript', 'JavaScript', 'PowerShell', 'Bash'], sort_order: 1 },
   { entry_key: 'skill_auto_etl', role_scope: 'automation', section_type: 'habilidad', title: 'Datos y ETL', tags: ['Pandas', 'NumPy', 'Pipelines ETL', 'Excel Automation', 'PyInstaller', 'Power BI'], sort_order: 2 },
-  { entry_key: 'skill_auto_ia', role_scope: 'automation', section_type: 'habilidad', title: 'Automatización e IA', tags: ['n8n', 'Ollama (Qwen 2.5, DeepSeek R1)', 'Microsoft Graph API', 'OAuth 2.0', 'RPA'], sort_order: 3 },
+  { entry_key: 'skill_auto_ia', role_scope: 'automation', section_type: 'habilidad', title: 'Automatización e IA', tags: ['n8n', 'Ollama (Qwen 2.5, DeepSeek R1)', 'Gemini', 'Telegram Bot API', 'Webhooks', 'Microsoft Graph API', 'OAuth 2.0', 'RPA'], sort_order: 3 },
   { entry_key: 'skill_auto_devops', role_scope: 'automation', section_type: 'habilidad', title: 'Datos y DevOps', tags: ['PostgreSQL', 'MySQL/MariaDB', 'Redis', 'Docker Compose', 'Linux', 'Cloudflare Tunnel'], sort_order: 4 },
 
   { entry_key: 'skill_cloud_soporte', role_scope: 'cloud', section_type: 'habilidad', title: 'Soporte TI e Identidad', tags: ['N1/N2', 'ServiceNow', 'Jira Service Desk', 'Microsoft 365', 'Azure AD', 'SLAs', 'ITIL'], sort_order: 1 },
-  { entry_key: 'skill_cloud_linux', role_scope: 'cloud', section_type: 'habilidad', title: 'CloudOps y Linux', tags: ['Ubuntu Server', 'Docker Compose', 'Nginx', 'Cloudflare Zero Trust', 'GitHub Actions'], sort_order: 2 },
+  { entry_key: 'skill_cloud_linux', role_scope: 'cloud', section_type: 'habilidad', title: 'CloudOps y Linux', tags: ['Ubuntu Server', 'Docker Compose', 'Nginx', 'Cloudflare Zero Trust', 'GitHub Actions', 'CI/CD (git-sync)', 'SSH', 'SSL/TLS'], sort_order: 2 },
   { entry_key: 'skill_cloud_redes', role_scope: 'cloud', section_type: 'habilidad', title: 'Redes y Sistemas', tags: ['TCP/IP', 'DNS', 'DHCP', 'VPN', 'Windows/Linux', 'Hardware', 'NAS'], sort_order: 3 },
   { entry_key: 'skill_cloud_scripting', role_scope: 'cloud', section_type: 'habilidad', title: 'Scripting y Datos', tags: ['PowerShell', 'Bash', 'Python', 'SQL', 'PostgreSQL', 'MySQL'], sort_order: 4 },
-  // Proyectos destacados por perfil
+  // Proyectos destacados por perfil (cuantificados y enlazables)
   {
     entry_key: 'proj_fs_marketify',
     role_scope: 'fullstack',
     section_type: 'proyecto',
     title: 'Marketify',
-    summary: 'E-commerce tipado con catálogo, carrito, RBAC, cotizaciones y webhooks documentados en OpenAPI.',
+    summary: 'Plataforma e-commerce tipada con catálogo, carrito, RBAC, cotizaciones, webhooks y 10 rutas REST documentadas en OpenAPI/Swagger.',
     tags: ['React 19', 'TypeScript', 'Fastify 5', 'Prisma', 'SQLite', 'Zod', 'Swagger UI'],
     url: 'https://github.com/jeisonMolina21/Marketify',
     sort_order: 1,
@@ -1405,17 +1405,27 @@ const CV_ENTRIES_SEED = [
     role_scope: 'fullstack',
     section_type: 'proyecto',
     title: 'CoreCredential',
-    summary: 'SaaS multi-tenant para diseñar, emitir y validar carnets digitales con códigos QR únicos.',
+    summary: 'SaaS multi-tenant de carnets digitales con QR único, diseñador visual de plantillas, aislamiento lógico por empresa y cobros Mercado Pago.',
     tags: ['React 19', 'Express', 'Sequelize', 'MySQL', 'JWT', 'Mercado Pago'],
     url: 'https://github.com/jeisonMolina21/CoreCredencialFront',
     sort_order: 2,
+  },
+  {
+    entry_key: 'proj_fs_guamal',
+    role_scope: 'fullstack',
+    section_type: 'proyecto',
+    title: 'Guamal (Villa MCJ)',
+    summary: 'Plataforma de reservas para cabañas bioclimáticas (check-in/out, 3 clientes web/móvil) conectada a concierge IA en n8n y Gemini.',
+    tags: ['Astro 7', 'React 19', 'Fastify 5', 'Zod', 'Sequelize', 'n8n'],
+    url: 'https://portafolio.markivo.site/proyectos/guamal',
+    sort_order: 3,
   },
   {
     entry_key: 'proj_auto_kairos',
     role_scope: 'automation',
     section_type: 'proyecto',
     title: 'Kairós',
-    summary: 'Motor de escritorio .exe que procesa más de 50.000 marcas biométricas diarias y ahorra hasta 12 días manuales al mes.',
+    summary: 'Ejecutable Windows (.exe) ETL que concilia +50.000 marcas biométricas diarias con 99.8% de integridad y ahorra hasta 12 días manuales al mes.',
     tags: ['Python', 'Pandas', 'Excel ETL', 'PyInstaller'],
     url: 'https://github.com/jeisonMolina21/kairos-1.1',
     sort_order: 1,
@@ -1425,7 +1435,7 @@ const CV_ENTRIES_SEED = [
     role_scope: 'automation',
     section_type: 'proyecto',
     title: 'Homeserver IA y Orquestador n8n',
-    summary: '6 workflows activos (129 nodos, 12 documentados) operando 24/7 con PostgreSQL y 4 modelos locales Ollama CPU sin APIs de pago.',
+    summary: '6 workflows activos (129 nodos; 12 documentados), 4 modelos Ollama CPU, 158 vacantes deduplicadas y 0 errores DLQ con $0/mes en tokens.',
     tags: ['n8n', 'Ollama CPU', 'PostgreSQL', 'Docker Compose', 'Cloudflare Tunnel'],
     url: 'https://portafolio.markivo.site/proyectos/homeserver-ia',
     sort_order: 2,
@@ -1435,7 +1445,7 @@ const CV_ENTRIES_SEED = [
     role_scope: 'cloud',
     section_type: 'proyecto',
     title: 'Homeserver Zero Trust',
-    summary: '19 contenedores Docker en Ubuntu Server (8 vCPU / 14 GiB RAM) con Nginx, PostgreSQL, MariaDB, BentoPDF y Cloudflare Tunnel sin puertos abiertos en WAN.',
+    summary: '19 contenedores Docker en Ubuntu Server (8 vCPU / 14 GiB RAM) con Nginx, PostgreSQL 16, MariaDB, Nextcloud, BentoPDF, auto-deploy git-sync y 0 puertos WAN.',
     tags: ['Ubuntu Server', 'Docker Compose', 'Nginx', 'PostgreSQL', 'Cloudflare Tunnel'],
     url: 'https://portafolio.markivo.site/proyectos/homeserver-ia',
     sort_order: 1,
@@ -1445,7 +1455,7 @@ const CV_ENTRIES_SEED = [
     role_scope: 'cloud',
     section_type: 'proyecto',
     title: 'Mesa de Ayuda TI y Activos',
-    summary: 'Centralización del inventario de equipos y mejora de tiempos de respuesta bajo métricas ITIL.',
+    summary: 'Gestión ITIL de +100 incidentes/mes (SLA >95%), inventario centralizado de equipos y soporte de +500 identidades en Microsoft 365/Azure AD.',
     tags: ['ServiceNow', 'Jira Service Desk', 'Active Directory', 'Redes'],
     sort_order: 2,
   },
