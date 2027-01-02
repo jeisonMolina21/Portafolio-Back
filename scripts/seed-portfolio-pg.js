@@ -95,7 +95,7 @@ const EXPERIENCE_SEED = [
   },
   {
     company: 'Gi Group · Bogotá',
-    role: 'Ingeniero de Automatización e Integraciones',
+    role: 'Técnico de Soporte',
     period: 'Oct 2023 - Mar 2024',
     description:
       'Pipelines ETL en Python y MySQL para tableros Power BI, logs estructurados y auditoría de consistencia de datos.',
@@ -959,7 +959,7 @@ const CV_DOCUMENTS_SEED = [
         ],
       },
       {
-        role: 'Ingeniero de Integraciones y Automatización',
+        role: 'Técnico de Soporte',
         company: 'Gi Group · Bogotá',
         period: 'Oct 2023 – Mar 2024',
         highlights: [
@@ -1021,7 +1021,7 @@ const CV_DOCUMENTS_SEED = [
         ],
       },
       {
-        role: 'Ingeniero de Automatización',
+        role: 'Técnico de Soporte',
         company: 'Gi Group · Bogotá',
         period: 'Oct 2023 – Mar 2024',
         highlights: [
@@ -1083,7 +1083,7 @@ const CV_DOCUMENTS_SEED = [
         ],
       },
       {
-        role: 'Soporte Operativo TI',
+        role: 'Técnico de Soporte',
         company: 'Gi Group · Bogotá',
         period: 'Oct 2023 – Mar 2024',
         highlights: [
@@ -1222,7 +1222,7 @@ const CV_ENTRIES_SEED = [
     entry_key: 'exp_gigroup_fullstack',
     role_scope: 'fullstack',
     section_type: 'experiencia',
-    title: 'Ingeniero de Automatización e Integraciones',
+    title: 'Técnico de Soporte',
     organization: 'Gi Group',
     location: 'Bogotá',
     period_label: 'Oct 2023 – Mar 2024',
@@ -1277,7 +1277,7 @@ const CV_ENTRIES_SEED = [
     entry_key: 'exp_gigroup_automation',
     role_scope: 'automation',
     section_type: 'experiencia',
-    title: 'Ingeniero de Automatización e Integraciones',
+    title: 'Técnico de Soporte',
     organization: 'Gi Group',
     location: 'Bogotá',
     period_label: 'Oct 2023 – Mar 2024',
@@ -1332,7 +1332,7 @@ const CV_ENTRIES_SEED = [
     entry_key: 'exp_gigroup_cloud',
     role_scope: 'cloud',
     section_type: 'experiencia',
-    title: 'Ingeniero de Automatización e Integraciones',
+    title: 'Técnico de Soporte',
     organization: 'Gi Group',
     location: 'Bogotá',
     period_label: 'Oct 2023 – Mar 2024',

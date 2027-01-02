@@ -123,7 +123,7 @@ function mergeExperiencesForGeneral(entries: CvEntryRow[]) {
           ? 'Auxiliar de Tecnología'
           : row.organization === 'Freelance'
             ? 'Desarrollador Fullstack y Automatización'
-            : 'Ingeniero de Automatización e Integraciones';
+            : 'Técnico de Soporte';
       grouped.set(key, {
         role: roleTitle,
         company: [row.organization, row.location].filter(Boolean).join(' · '),

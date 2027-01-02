@@ -307,7 +307,7 @@ const staticRoleCvData = {
       },
       {
         company: 'Gi Group · Bogotá',
-        role: 'Ingeniero de Integraciones y Automatización',
+        role: 'Técnico de Soporte',
         period: 'Oct 2023 – Mar 2024',
         description: `- Desarrollé scripts de integración en Python y SQL para sincronización empresarial con logs estructurados (+30% estabilidad).`,
       },
@@ -373,7 +373,7 @@ const staticRoleCvData = {
       },
       {
         company: 'Gi Group · Bogotá',
-        role: 'Ingeniero de Automatización',
+        role: 'Técnico de Soporte',
         period: 'Oct 2023 – Mar 2024',
         description: `- Implementé ETL en Python y MySQL alimentando Power BI, reduciendo a la mitad el tiempo de reportes ejecutivos.`,
       },
@@ -441,7 +441,7 @@ const staticRoleCvData = {
       },
       {
         company: 'Gi Group · Bogotá',
-        role: 'Soporte Operativo TI',
+        role: 'Técnico de Soporte',
         period: 'Oct 2023 – Mar 2024',
         description: `- Audité logs de sincronización, conectividad de bases de datos y copias de seguridad periódicas en red.`,
       },
