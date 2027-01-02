@@ -329,7 +329,7 @@ const staticRoleCvData = {
   },
   automation: {
     title: 'Desarrollador Python y Automatización | ETL, RPA, n8n e IA local',
-    bio: 'Desarrollador Python especializado en automatización, pipelines ETL e integración de datos con Pandas, Excel, SQL, n8n, PostgreSQL, Microsoft Graph API e inferencia local en Ollama. Convierto procesos manuales en flujos confiables y auditables sin costos de API.',
+    bio: 'Desarrollador Python y Automatización enfocado en pipelines ETL, RPA, integración de APIs y agentes IA con Pandas, Excel, SQL, Power BI, n8n, Microsoft Graph API, Gemini y Ollama. Flujos asíncronos, webhooks y PostgreSQL/MySQL.',
     skills: [
       { name: 'Python', category: 'Lenguajes' },
       { name: 'SQL', category: 'Lenguajes' },
@@ -369,7 +369,7 @@ const staticRoleCvData = {
         role: 'Desarrollador Python y Automatización IA',
         period: 'Abr 2024 – Actualidad',
         description: `- Desplegué homeserver IA con Ubuntu, Docker Compose, n8n, PostgreSQL y Ollama CPU (Qwen 2.5, DeepSeek R1) con $0/mes en tokens.
-- Desarrollé bots RPA en Python para migrar Excel a MySQL y conciliaciones operativas (-60% tiempo manual).`,
+- Desarrollé scripts en Python para migrar Excel a MySQL y automatizar carga de datos (-60% tiempo manual).`,
       },
       {
         company: 'Gi Group · Bogotá',
@@ -428,7 +428,7 @@ const staticRoleCvData = {
         company: 'Fundación Universitaria Horizonte · Bogotá',
         role: 'Auxiliar de Tecnología',
         period: 'Jul 2025 – Dic 2026',
-        description: `- Resolví 100+ incidentes mensuales N1/N2 en ServiceNow y Jira Service Desk manteniendo cumplimiento SLA superior al 95%.
+        description: `- Resolví 100+ incidentes mensuales N1/N2 en ServiceNow y Jira Service Desk con cumplimiento SLA superior al 95%.
 - Administré el ciclo de vida, licencias y accesos de 500+ usuarios en Microsoft 365 y Azure Active Directory.
 - Diagnostiqué redes cableadas, Wi-Fi, VPN, DNS y DHCP en laboratorios y dependencias académicas.`,
       },

@@ -159,15 +159,15 @@ function mergeSkillsForGeneral(entries: CvEntryRow[]) {
   const mapGroupName = (title: string) => {
     const lower = title.toLowerCase();
     if (lower.includes('lenguaje')) return 'Lenguajes';
-    if (lower.includes('web') || lower.includes('frontend') || lower.includes('backend')) return 'Desarrollo web';
-    if (lower.includes('automat')) return 'Datos y automatización';
+    if (lower.includes('web') || lower.includes('frontend') || lower.includes('backend') || lower.includes('devops')) return 'Desarrollo web';
+    if (lower.includes('automat') || lower.includes('etl')) return 'Datos y automatización';
     return 'Soporte y servidores';
   };
 
   const order = ['Lenguajes', 'Desarrollo web', 'Datos y automatización', 'Soporte y servidores'];
   const buckets = new Map<string, string[]>();
   const seenGlobal = new Set<string>();
-  const maxPerGroup = 7;
+  const maxPerGroup = 8;
 
   const pushTag = (group: string, rawTag: string) => {
     const tag = rawTag.trim();

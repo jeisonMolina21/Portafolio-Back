@@ -997,7 +997,7 @@ const CV_DOCUMENTS_SEED = [
     headline: 'Desarrollador Python y Automatización | ETL, RPA, n8n e IA local',
     location_line: 'Bogotá, Colombia · Remoto LATAM/US · andreyyeisonmg@gmail.com · +57 350 549 8014',
     summary:
-      'Desarrollador Python especializado en automatización, pipelines ETL e integración de datos con Pandas, Excel, SQL, n8n, PostgreSQL, Microsoft Graph API e inferencia local en Ollama. Convierto procesos manuales en flujos confiables y auditables sin costos de API.',
+      'Desarrollador Python y Automatización enfocado en pipelines ETL, RPA, integración de APIs y agentes IA con Pandas, Excel, SQL, Power BI, n8n, Microsoft Graph API, Gemini y Ollama. Orquestación de flujos asíncronos, webhooks y bases de datos PostgreSQL y MySQL.',
     file_url: '/cv-automation.pdf',
     download_name: 'CV_Jeison_Molina_Automation.pdf',
     experience: [
@@ -1017,7 +1017,7 @@ const CV_DOCUMENTS_SEED = [
         period: 'Abr 2024 – Actualidad',
         highlights: [
           'Desplegué homeserver IA con Ubuntu, Docker Compose, n8n, PostgreSQL y Ollama CPU (Qwen 2.5, DeepSeek R1) con $0/mes en tokens.',
-          'Desarrollé bots RPA en Python para migrar Excel a MySQL y conciliaciones operativas (-60% tiempo manual).',
+          'Desarrollé scripts en Python para migrar Excel a MySQL y automatizar carga de datos (-60% tiempo manual).',
         ],
       },
       {
@@ -1068,7 +1068,7 @@ const CV_DOCUMENTS_SEED = [
         company: 'Fundación Universitaria Horizonte · Bogotá',
         period: 'Jul 2025 – Dic 2026',
         highlights: [
-          'Resolví 100+ incidentes mensuales N1/N2 en ServiceNow y Jira Service Desk manteniendo cumplimiento SLA superior al 95%.',
+          'Resolví 100+ incidentes mensuales N1/N2 en ServiceNow y Jira Service Desk con cumplimiento SLA superior al 95%.',
           'Administré el ciclo de vida, licencias y accesos de 500+ usuarios en Microsoft 365 y Azure Active Directory.',
           'Diagnostiqué redes cableadas, Wi-Fi, VPN, DNS y DHCP en laboratorios y dependencias académicas.',
         ],
@@ -1144,7 +1144,7 @@ const CV_ENTRIES_SEED = [
     section_type: 'sobre_mi',
     title: 'Desarrollador Full Stack, Automatización y Soporte TI',
     summary:
-      'Desarrollador de software y especialista en tecnología enfocado en llevar soluciones a operación real. Trabajo con React, Astro, Node.js, Python, SQL, Power BI, n8n, Microsoft 365 y Linux (Docker, Nginx, Cloudflare Tunnel), entregando plataformas para +5.000 usuarios, conciliación automática de datos y soporte bajo SLA.',
+      'Desarrollador Full Stack, Automatización y Soporte TI. Stack: TypeScript, React, Astro, Node.js (Fastify/Express), Python, Pandas, SQL (PostgreSQL/MySQL), Power BI, n8n, Microsoft 365, Azure AD, ServiceNow y Linux (Docker, Nginx, Cloudflare Tunnel).',
     url: '/cv-general.pdf',
     sort_order: 1,
   },
@@ -1155,7 +1155,7 @@ const CV_ENTRIES_SEED = [
     section_type: 'sobre_mi',
     title: 'Desarrollador Full Stack | React, Astro y Node.js',
     summary:
-      'Desarrollador Full Stack especializado en aplicaciones web, APIs REST y bases de datos con TypeScript, React, Astro, Next.js, Node.js (Express y Fastify), PostgreSQL y MySQL. Enfocado en interfaces claras, seguridad de accesos (JWT/RBAC), rendimiento SQL y entregas mantenibles.',
+      'Desarrollador Full Stack de aplicaciones web y APIs REST con TypeScript, React, Astro, Next.js, Node.js (Fastify/Express), Prisma, Sequelize, Zod, JWT/RBAC, OpenAPI, PostgreSQL y MySQL. Despliegue en Docker y CI/CD con GitHub Actions.',
     url: '/cv-fullstack.pdf',
     sort_order: 1,
   },
@@ -1165,7 +1165,7 @@ const CV_ENTRIES_SEED = [
     section_type: 'sobre_mi',
     title: 'Desarrollador Python y Automatización | Datos y Flujos',
     summary:
-      'Desarrollador Python enfocado en automatización de procesos, ETL e integración de datos con Pandas, Excel, Power BI, SQL, n8n, Microsoft Graph API y Ollama (IA local). Transformo tareas manuales en flujos confiables y auditables, desde conciliación diaria masiva hasta gestión automática de cuentas.',
+      'Desarrollador Python y Automatización enfocado en pipelines ETL, RPA, integración de APIs y agentes IA con Pandas, Excel, SQL, Power BI, n8n, Microsoft Graph API, Gemini y Ollama. Flujos asíncronos, webhooks y PostgreSQL/MySQL.',
     url: '/cv-automation.pdf',
     sort_order: 1,
   },
@@ -1175,7 +1175,7 @@ const CV_ENTRIES_SEED = [
     section_type: 'sobre_mi',
     title: 'Soporte TI, Microsoft 365 y Servidores Linux',
     summary:
-      'Especialista en soporte TI, Microsoft 365 y servidores Linux con ServiceNow, Jira, Azure AD, Ubuntu, Docker, Nginx, Cloudflare Tunnel, redes Wi-Fi/VPN/DNS y scripting en PowerShell y Python. Enfocado en estabilidad operativa, atención bajo SLA y administración segura de infraestructura.',
+      'Especialista en Soporte TI (N1/N2), Microsoft 365 y Linux. Administración de Azure AD, ServiceNow, Jira, ITIL, Ubuntu Server, Docker Compose, Nginx, Cloudflare Tunnel, redes TCP/IP, DNS, DHCP, VPN, Wi-Fi y scripting en PowerShell, Bash y Python.',
     url: '/cv-helpdesk.pdf',
     sort_order: 1,
   },
@@ -1268,7 +1268,7 @@ const CV_ENTRIES_SEED = [
     is_current: true,
     highlights: [
       'Ahorré 60% en tareas repetitivas con scripts Python para limpieza de Excel y datos.',
-      'Desplegué n8n e IA local (Ollama) en Linux propio por Cloudflare Tunnel sin costo API.',
+      'Desplegué n8n, PostgreSQL y 4 modelos Ollama en Ubuntu con Docker y Cloudflare Tunnel.',
     ],
     tags: ['Python', 'n8n', 'Ollama'],
     sort_order: 2,
@@ -1323,7 +1323,7 @@ const CV_ENTRIES_SEED = [
     is_current: true,
     highlights: [
       'Opero Ubuntu, Docker y Nginx publicados solo por Cloudflare Tunnel (sin puertos abiertos).',
-      'Implementé redes locales, Wi-Fi, respaldos y guías para reducir tickets repetitivos.',
+      'Configuré redes LAN/Wi-Fi, respaldos y documentación técnica para usuarios finales.',
     ],
     tags: ['Linux', 'Docker', 'Cloudflare Tunnel'],
     sort_order: 2,
@@ -1340,7 +1340,7 @@ const CV_ENTRIES_SEED = [
     end_date: '2024-03-31',
     is_current: false,
     highlights: [
-      'Supervisé logs, conectividad de bases de datos y respaldos para evitar interrupciones.',
+      'Monitoreé logs de sincronización, conectividad SQL y copias de seguridad.',
     ],
     tags: ['Backups', 'Bases de datos'],
     sort_order: 3,
@@ -1376,18 +1376,18 @@ const CV_ENTRIES_SEED = [
   },
   // Habilidades reducidas y separadas por función
   { entry_key: 'skill_fs_lenguajes', role_scope: 'fullstack', section_type: 'habilidad', title: 'Lenguajes', tags: ['TypeScript', 'JavaScript', 'Python', 'SQL'], sort_order: 1 },
-  { entry_key: 'skill_fs_frontend', role_scope: 'fullstack', section_type: 'habilidad', title: 'Desarrollo web', tags: ['React', 'Astro', 'Next.js', 'Node.js', 'Fastify', 'Express'], sort_order: 2 },
-  { entry_key: 'skill_fs_backend', role_scope: 'fullstack', section_type: 'habilidad', title: 'Datos y despliegue', tags: ['PostgreSQL', 'MySQL', 'Prisma', 'Docker', 'Git', 'Linux'], sort_order: 3 },
-  { entry_key: 'skill_fs_datos', role_scope: 'fullstack', section_type: 'habilidad', title: 'Datos y despliegue', tags: [], sort_order: 4, is_active: false },
+  { entry_key: 'skill_fs_frontend', role_scope: 'fullstack', section_type: 'habilidad', title: 'Web y APIs', tags: ['React', 'Astro', 'Next.js', 'Node.js', 'Fastify', 'Express', 'REST', 'OpenAPI'], sort_order: 2 },
+  { entry_key: 'skill_fs_backend', role_scope: 'fullstack', section_type: 'habilidad', title: 'Datos y DevOps', tags: ['PostgreSQL', 'MySQL', 'Prisma', 'Sequelize', 'JWT', 'Zod', 'Docker', 'Git'], sort_order: 3 },
+  { entry_key: 'skill_fs_datos', role_scope: 'fullstack', section_type: 'habilidad', title: 'Datos y DevOps', tags: [], sort_order: 4, is_active: false },
 
-  { entry_key: 'skill_auto_lenguajes', role_scope: 'automation', section_type: 'habilidad', title: 'Lenguajes', tags: ['Python', 'SQL', 'JavaScript'], sort_order: 1 },
-  { entry_key: 'skill_auto_etl', role_scope: 'automation', section_type: 'habilidad', title: 'Automatización y datos', tags: ['Pandas', 'Excel', 'Power BI', 'n8n', 'Ollama'], sort_order: 2 },
-  { entry_key: 'skill_auto_ia', role_scope: 'automation', section_type: 'habilidad', title: 'Entorno', tags: ['PostgreSQL', 'Microsoft 365', 'Docker', 'Linux'], sort_order: 3 },
-  { entry_key: 'skill_auto_devops', role_scope: 'automation', section_type: 'habilidad', title: 'Entorno', tags: [], sort_order: 4, is_active: false },
+  { entry_key: 'skill_auto_lenguajes', role_scope: 'automation', section_type: 'habilidad', title: 'Lenguajes', tags: ['Python', 'SQL', 'JavaScript', 'PowerShell'], sort_order: 1 },
+  { entry_key: 'skill_auto_etl', role_scope: 'automation', section_type: 'habilidad', title: 'ETL y datos', tags: ['Pandas', 'Excel', 'Power BI', 'ETL', 'RPA', 'PyInstaller'], sort_order: 2 },
+  { entry_key: 'skill_auto_ia', role_scope: 'automation', section_type: 'habilidad', title: 'Automatización e IA', tags: ['n8n', 'Graph API', 'Webhooks', 'Gemini', 'Ollama', 'PostgreSQL'], sort_order: 3 },
+  { entry_key: 'skill_auto_devops', role_scope: 'automation', section_type: 'habilidad', title: 'Automatización e IA', tags: [], sort_order: 4, is_active: false },
 
-  { entry_key: 'skill_cloud_soporte', role_scope: 'cloud', section_type: 'habilidad', title: 'Soporte', tags: ['ServiceNow', 'Jira', 'Microsoft 365', 'Azure AD', 'ITIL'], sort_order: 1 },
-  { entry_key: 'skill_cloud_linux', role_scope: 'cloud', section_type: 'habilidad', title: 'Servidores', tags: ['Linux (Ubuntu)', 'Docker', 'Nginx', 'Cloudflare Tunnel'], sort_order: 2 },
-  { entry_key: 'skill_cloud_redes', role_scope: 'cloud', section_type: 'habilidad', title: 'Redes y scripts', tags: ['Wi-Fi', 'VPN', 'DNS', 'PowerShell', 'Python'], sort_order: 3 },
+  { entry_key: 'skill_cloud_soporte', role_scope: 'cloud', section_type: 'habilidad', title: 'Soporte e identidad', tags: ['N1/N2', 'ServiceNow', 'Jira', 'Microsoft 365', 'Azure AD', 'ITIL'], sort_order: 1 },
+  { entry_key: 'skill_cloud_linux', role_scope: 'cloud', section_type: 'habilidad', title: 'Infraestructura', tags: ['Ubuntu Server', 'Docker', 'Nginx', 'Cloudflare Tunnel', 'CI/CD'], sort_order: 2 },
+  { entry_key: 'skill_cloud_redes', role_scope: 'cloud', section_type: 'habilidad', title: 'Redes y scripts', tags: ['TCP/IP', 'DNS', 'DHCP', 'VPN', 'Wi-Fi', 'PowerShell', 'Bash', 'Python'], sort_order: 3 },
   { entry_key: 'skill_cloud_scripting', role_scope: 'cloud', section_type: 'habilidad', title: 'Redes y scripts', tags: [], sort_order: 4, is_active: false },
   // Proyectos separados por área (Integral reúne los 6 proyectos principales sin duplicar)
   // Fullstack: web y APIs
@@ -1467,7 +1467,7 @@ const CV_ENTRIES_SEED = [
     role_scope: 'automation',
     section_type: 'proyecto',
     title: 'IA local con Ollama',
-    summary: '4 modelos locales en Docker para automatizaciones sin costos de API. Ver caso.',
+    summary: '4 modelos Ollama en Docker conectados a flujos n8n. Ver caso.',
     tags: ['Ollama', 'Docker', 'n8n'],
     url: 'https://portafolio.markivo.site/proyectos/homeserver-ia',
     sort_order: 4,
@@ -1498,7 +1498,7 @@ const CV_ENTRIES_SEED = [
     role_scope: 'cloud',
     section_type: 'proyecto',
     title: 'Proxy de medios e integraciones',
-    summary: 'Flujos en n8n y Docker para Drive API y correo sin exponer credenciales. Ver caso.',
+    summary: 'Proxy en n8n y Docker para servir archivos de Google Drive y webhooks vía API. Ver caso.',
     tags: ['n8n', 'Docker', 'Drive API'],
     url: 'https://portafolio.markivo.site/proyectos/homeserver-ia',
     sort_order: 3,
