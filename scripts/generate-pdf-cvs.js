@@ -292,7 +292,7 @@ const staticRoleCvData = {
       {
         company: 'Fundación Universitaria Horizonte · Bogotá',
         role: 'Auxiliar de Tecnología',
-        period: 'Jul 2025 – Mar 2026',
+        period: 'Jul 2025 – Dic 2026',
         description: `- Arquitecté la plataforma de carnetización digital (React, Node.js/Express, PostgreSQL/MySQL) con JWT y RBAC para más de 5.000 usuarios.
 - Integré Microsoft Graph API y Azure AD para sincronizar y aprovisionar más de 500 cuentas institucionales.
 - Optimicé vistas y consultas críticas de base de datos reduciendo tiempos de respuesta en un 40%.`,
@@ -359,7 +359,7 @@ const staticRoleCvData = {
       {
         company: 'Fundación Universitaria Horizonte · Bogotá',
         role: 'Auxiliar de Tecnología',
-        period: 'Jul 2025 – Mar 2026',
+        period: 'Jul 2025 – Dic 2026',
         description: `- Construí pipelines ETL en Python y Pandas (Proyecto Kairós) para procesar 50.000+ marcas biométricas diarias con 99.8% de integridad.
 - Automaticé aprovisionamiento de identidades M365/Azure AD con n8n, Python y Graph API (-70% validaciones manuales).
 - Orquesté sub-workflows asíncronos en n8n para generación y envío de reportes académicos.`,
@@ -427,7 +427,7 @@ const staticRoleCvData = {
       {
         company: 'Fundación Universitaria Horizonte · Bogotá',
         role: 'Auxiliar de Tecnología',
-        period: 'Jul 2025 – Mar 2026',
+        period: 'Jul 2025 – Dic 2026',
         description: `- Resolví 100+ incidentes mensuales N1/N2 en ServiceNow y Jira Service Desk manteniendo cumplimiento SLA superior al 95%.
 - Administré el ciclo de vida, licencias y accesos de 500+ usuarios en Microsoft 365 y Azure Active Directory.
 - Diagnostiqué redes cableadas, Wi-Fi, VPN, DNS y DHCP en laboratorios y dependencias académicas.`,

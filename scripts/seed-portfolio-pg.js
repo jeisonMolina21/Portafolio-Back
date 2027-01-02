@@ -76,7 +76,7 @@ const EXPERIENCE_SEED = [
   {
     company: 'Fundación Universitaria Horizonte · Bogotá',
     role: 'Auxiliar de Tecnología',
-    period: 'Jul 2025 - Mar 2026',
+    period: 'Jul 2025 - Dic 2026',
     description:
       'Carnetización digital institucional (React, Node.js, PostgreSQL), ETL biométrico Kairós, sincronización Microsoft 365 con Graph API y soporte N1/N2 en ServiceNow.',
     skills: 'React, Node.js, Express, PostgreSQL, Python, Pandas, n8n, Microsoft Graph API, Azure AD, ServiceNow',
@@ -941,7 +941,7 @@ const CV_DOCUMENTS_SEED = [
       {
         role: 'Auxiliar de Tecnología',
         company: 'Fundación Universitaria Horizonte · Bogotá',
-        period: 'Jul 2025 – Mar 2026',
+        period: 'Jul 2025 – Dic 2026',
         highlights: [
           'Arquitecté la plataforma de carnetización digital (React, Node.js/Express, PostgreSQL/MySQL) con JWT y RBAC para más de 5.000 usuarios.',
           'Integré Microsoft Graph API y Azure AD para sincronizar y aprovisionar más de 500 cuentas institucionales.',
@@ -1004,7 +1004,7 @@ const CV_DOCUMENTS_SEED = [
       {
         role: 'Auxiliar de Tecnología',
         company: 'Fundación Universitaria Horizonte · Bogotá',
-        period: 'Jul 2025 – Mar 2026',
+        period: 'Jul 2025 – Dic 2026',
         highlights: [
           'Construí pipelines ETL en Python y Pandas (Proyecto Kairós) para procesar 50.000+ marcas biométricas diarias con 99.8% de integridad.',
           'Automaticé aprovisionamiento de identidades M365/Azure AD con n8n, Python y Graph API (-70% validaciones manuales).',
@@ -1066,7 +1066,7 @@ const CV_DOCUMENTS_SEED = [
       {
         role: 'Auxiliar de Tecnología',
         company: 'Fundación Universitaria Horizonte · Bogotá',
-        period: 'Jul 2025 – Mar 2026',
+        period: 'Jul 2025 – Dic 2026',
         highlights: [
           'Resolví 100+ incidentes mensuales N1/N2 en ServiceNow y Jira Service Desk manteniendo cumplimiento SLA superior al 95%.',
           'Administré el ciclo de vida, licencias y accesos de 500+ usuarios en Microsoft 365 y Azure Active Directory.',
@@ -1188,9 +1188,9 @@ const CV_ENTRIES_SEED = [
     title: 'Auxiliar de Tecnología',
     organization: 'Fundación Universitaria Horizonte',
     location: 'Bogotá',
-    period_label: 'Jul 2025 – Mar 2026',
+    period_label: 'Jul 2025 – Dic 2026',
     start_date: '2025-07-01',
-    end_date: '2026-03-31',
+    end_date: '2026-12-31',
     is_current: false,
     highlights: [
       'Creé la plataforma de carnets digitales con QR para más de 5.000 personas usando React, Node.js y SQL.',
@@ -1243,9 +1243,9 @@ const CV_ENTRIES_SEED = [
     title: 'Auxiliar de Tecnología',
     organization: 'Fundación Universitaria Horizonte',
     location: 'Bogotá',
-    period_label: 'Jul 2025 – Mar 2026',
+    period_label: 'Jul 2025 – Dic 2026',
     start_date: '2025-07-01',
-    end_date: '2026-03-31',
+    end_date: '2026-12-31',
     is_current: false,
     highlights: [
       'Ahorré hasta 12 días al mes automatizando el cruce de +50.000 marcas diarias de asistencia en Python y Pandas.',
@@ -1298,9 +1298,9 @@ const CV_ENTRIES_SEED = [
     title: 'Auxiliar de Tecnología',
     organization: 'Fundación Universitaria Horizonte',
     location: 'Bogotá',
-    period_label: 'Jul 2025 – Mar 2026',
+    period_label: 'Jul 2025 – Dic 2026',
     start_date: '2025-07-01',
-    end_date: '2026-03-31',
+    end_date: '2026-12-31',
     is_current: false,
     highlights: [
       'Atendí +100 solicitudes técnicas mensuales en ServiceNow y Jira, cumpliendo más del 95% de los acuerdos de servicio.',
