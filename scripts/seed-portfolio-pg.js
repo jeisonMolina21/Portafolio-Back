@@ -79,7 +79,7 @@ const EXPERIENCE_SEED = [
     period: 'Jul 2025 - Dic 2026',
     description:
       'Plataforma de carnets QR (+5.000 usuarios), ETL biométrico Kairós (+50.000 registros/día, 12 días/mes ahorrados), automatización M365 con Graph API (+500 cuentas, -70%) y soporte N1/N2 en ServiceNow/Jira (+100 tickets/mes, >95% SLA).',
-    skills: 'React, Node.js, PostgreSQL, Python, Pandas, n8n, Microsoft Graph API, Azure AD, ServiceNow',
+    skills: 'React, Node.js, PostgreSQL, Python, Pandas, n8n, Microsoft Graph API, Entra ID (Azure AD), ServiceNow',
     location: 'Bogotá, Colombia',
     sort_order: 1,
   },
@@ -157,7 +157,7 @@ const SKILLS_SEED = [
   ['Ubuntu Server', 'Datos y DevOps'],
   ['Cloudflare Zero Trust', 'Datos y DevOps'],
   ['ServiceNow / Jira', 'Soporte TI'],
-  ['Microsoft 365 / Azure AD', 'Soporte TI'],
+  ['Microsoft 365 / Entra ID (Azure AD)', 'Soporte TI'],
 ];
 
 const PROJECTS_SEED = [
@@ -1059,7 +1059,7 @@ const CV_DOCUMENTS_SEED = [
     headline: 'Soporte TI, Microsoft 365 y CloudOps | Linux, Docker y Redes',
     location_line: 'Bogotá, Colombia · Remoto LATAM/US · andreyyeisonmg@gmail.com · +57 350 549 8014',
     summary:
-      'Especialista en Soporte TI (N1/N2), Microsoft 365 y CloudOps con ServiceNow, Jira, Azure AD, Ubuntu Server, Docker Compose, Nginx y Cloudflare Zero Trust. Enfocado en gestión de identidades, resolución de incidentes bajo SLA y operación segura de servicios.',
+      'Especialista en Soporte TI (N1/N2), Microsoft 365 y CloudOps con ServiceNow, Jira, Microsoft Entra ID (Azure AD), Ubuntu Server, Docker Compose, Nginx y Cloudflare Zero Trust. Enfocado en gestión de identidades, resolución de incidentes bajo SLA y operación segura de servicios.',
     file_url: '/cv-helpdesk.pdf',
     download_name: 'CV_Jeison_Molina_Soporte_CloudOps.pdf',
     experience: [
@@ -1069,7 +1069,7 @@ const CV_DOCUMENTS_SEED = [
         period: 'Jul 2025 – Dic 2026',
         highlights: [
           'Resolví 100+ incidentes mensuales N1/N2 en ServiceNow y Jira Service Desk con cumplimiento SLA superior al 95%.',
-          'Administré el ciclo de vida, licencias y accesos de 500+ usuarios en Microsoft 365 y Azure Active Directory.',
+          'Administré el ciclo de vida, licencias y accesos de 500+ usuarios en Microsoft 365 y Microsoft Entra ID (Azure AD).',
           'Diagnostiqué redes cableadas, Wi-Fi, VPN, DNS y DHCP en laboratorios y dependencias académicas.',
         ],
       },
@@ -1092,7 +1092,7 @@ const CV_DOCUMENTS_SEED = [
       },
     ],
     skills: [
-      { group: 'Soporte TI e Identidad', items: 'N1/N2, ServiceNow, Jira Service Desk, Microsoft 365, Azure AD, SLAs, ITIL' },
+      { group: 'Soporte TI e Identidad', items: 'N1/N2, ServiceNow, Jira Service Desk, Microsoft 365, Entra ID (Azure AD), SLAs, ITIL' },
       { group: 'CloudOps y Linux', items: 'Ubuntu Server, Docker Compose, Nginx, Cloudflare Zero Trust, GitHub Actions' },
       { group: 'Redes y Sistemas', items: 'TCP/IP, DNS, DHCP, VPN, Windows/Linux, Hardware, NAS' },
       { group: 'Scripting y Datos', items: 'PowerShell, Bash, Python, SQL, PostgreSQL, MySQL' },
@@ -1144,7 +1144,7 @@ const CV_ENTRIES_SEED = [
     section_type: 'sobre_mi',
     title: 'Desarrollador Full Stack, Automatización y Soporte TI',
     summary:
-      'Desarrollador Full Stack, Automatización (Python/n8n) y Soporte TI especializado en diseño de aplicaciones web, APIs REST, pipelines ETL, integración de servicios y administración de infraestructura Linux. Trabajo con TypeScript, React, Astro, Next.js, Node.js (Fastify/Express), Prisma, Sequelize, PostgreSQL, MySQL, Python, Pandas, Power BI, n8n, Microsoft Graph API, Ollama, Microsoft 365, Azure AD, ServiceNow, Jira, Docker, Nginx y Cloudflare Tunnel. He entregado plataformas de carnetización QR (+5.000 usuarios), comercio electrónico y reservas con pagos en línea, automatización de reportes biométricos (+50.000 marcas/día) y soporte N1/N2 con cumplimiento SLA >95%.',
+      'Desarrollador Full Stack, Automatización (Python/n8n) y Soporte TI especializado en diseño de aplicaciones web, APIs REST, pipelines ETL, integración de servicios y administración de infraestructura Linux. Trabajo con TypeScript, React, Astro, Next.js, Node.js (Fastify/Express), Prisma, Sequelize, PostgreSQL, MySQL, Python, Pandas, Power BI, n8n, Microsoft Graph API, Ollama, Microsoft 365, Entra ID (Azure AD), ServiceNow, Jira, Docker, Nginx y Cloudflare Tunnel. He entregado plataformas de carnetización QR (+5.000 usuarios), comercio electrónico y reservas con pagos en línea, automatización de reportes biométricos (+50.000 marcas/día) y soporte N1/N2 con cumplimiento SLA >95%.',
     url: '/cv-general.pdf',
     sort_order: 1,
   },
@@ -1165,7 +1165,7 @@ const CV_ENTRIES_SEED = [
     section_type: 'sobre_mi',
     title: 'Desarrollador Python y Automatización | Datos y Flujos',
     summary:
-      'Desarrollador Python y Automatización especializado en pipelines ETL, scripts RPA, integración de APIs, flujos en n8n y agentes IA con Pandas, Excel, SQL, Power BI, Microsoft Graph API, Webhooks, Gemini y Ollama (modelos locales). Diseño procesos automatizados para limpieza y cruce de datos, gestión de identidades Microsoft 365/Azure AD y atención conversacional conectada a PostgreSQL y MySQL, reduciendo carga manual en reportes y tareas administrativas.',
+      'Desarrollador Python y Automatización especializado en pipelines ETL, scripts RPA, integración de APIs, flujos en n8n y agentes IA con Pandas, Excel, SQL, Power BI, Microsoft Graph API, Webhooks, Gemini y Ollama (modelos locales). Diseño procesos automatizados para limpieza y cruce de datos, gestión de identidades Microsoft 365 / Entra ID (Azure AD) y atención conversacional conectada a PostgreSQL y MySQL, reduciendo carga manual en reportes y tareas administrativas.',
     url: '/cv-automation.pdf',
     sort_order: 1,
   },
@@ -1175,7 +1175,7 @@ const CV_ENTRIES_SEED = [
     section_type: 'sobre_mi',
     title: 'Soporte TI, Microsoft 365 y Servidores Linux',
     summary:
-      'Especialista en Soporte TI (N1/N2), administración de Microsoft 365/Azure AD e infraestructura Linux. Experiencia en mesas de ayuda con ServiceNow, Jira Service Desk e ITIL, diagnóstico de redes TCP/IP, DNS, DHCP, VPN y Wi-Fi, scripting en PowerShell, Bash y Python, y operación de servidores Ubuntu con Docker Compose, Nginx, PostgreSQL, copias de seguridad y publicación por Cloudflare Tunnel sin abrir puertos públicos.',
+      'Especialista en Soporte TI (N1/N2), administración de Microsoft 365 / Entra ID (Azure AD) e infraestructura Linux. Experiencia en mesas de ayuda con ServiceNow, Jira Service Desk e ITIL, diagnóstico de redes TCP/IP, DNS, DHCP, VPN y Wi-Fi, scripting en PowerShell, Bash y Python, y operación de servidores Ubuntu con Docker Compose, Nginx, PostgreSQL, copias de seguridad y publicación por Cloudflare Tunnel sin abrir puertos públicos.',
     url: '/cv-helpdesk.pdf',
     sort_order: 1,
   },
@@ -1195,7 +1195,7 @@ const CV_ENTRIES_SEED = [
     highlights: [
       'Diseñé y desarrollé la plataforma institucional de carnetización digital con códigos QR (React, Node.js/Express, PostgreSQL/MySQL), incluyendo autenticación JWT y control de acceso por roles para más de 5.000 usuarios.',
       'Optimicé vistas, consultas complejas e índices en base de datos para los módulos de mayor tráfico, reduciendo en 40% los tiempos de respuesta en consultas críticas.',
-      'Integré Microsoft Graph API y Azure AD para sincronizar y administrar más de 500 cuentas institucionales, además de automatizar el procesamiento diario de +50.000 registros de asistencia.',
+      'Integré Microsoft Graph API y Entra ID (Azure AD) para sincronizar y administrar más de 500 cuentas institucionales, además de automatizar el procesamiento diario de +50.000 registros de asistencia.',
     ],
     tags: ['React', 'Node.js', 'PostgreSQL'],
     sort_order: 1,
@@ -1249,7 +1249,7 @@ const CV_ENTRIES_SEED = [
     is_current: false,
     highlights: [
       'Desarrollé el pipeline ETL biométrico Kairós en Python y Pandas (empaquetado con PyInstaller) para limpiar y consolidar más de 50.000 marcas diarias en Excel, ahorrando hasta 12 días manuales al mes.',
-      'Implementé flujos en n8n integrados con Microsoft Graph API y Azure AD para automatizar el alta, verificación y actualización de más de 500 cuentas institucionales, eliminando 70% de las validaciones manuales.',
+      'Implementé flujos en n8n integrados con Microsoft Graph API y Entra ID (Azure AD) para automatizar el alta, verificación y actualización de más de 500 cuentas institucionales, eliminando 70% de las validaciones manuales.',
       'Participé en el desarrollo de la plataforma institucional de carnetización digital con códigos QR (React, Node.js y SQL) utilizada por más de 5.000 usuarios.',
     ],
     tags: ['Python', 'Pandas', 'n8n'],
@@ -1304,10 +1304,10 @@ const CV_ENTRIES_SEED = [
     is_current: false,
     highlights: [
       'Atendí y resolví más de 100 solicitudes técnicas mensuales de nivel N1/N2 en ServiceNow y Jira Service Desk, gestionando incidentes de hardware, software y accesos con cumplimiento SLA superior al 95%.',
-      'Administré usuarios, grupos, licencias y políticas de acceso para más de 500 cuentas en Microsoft 365 y Azure Active Directory, automatizando verificaciones con n8n y Graph API (-70% gestión manual).',
+      'Administré usuarios, grupos, licencias y políticas de acceso para más de 500 cuentas en Microsoft 365 y Microsoft Entra ID (Azure AD), automatizando verificaciones con n8n y Graph API (-70% gestión manual).',
       'Diagnostiqué y restablecí fallas de redes cableadas, Wi-Fi, VPN, DNS, DHCP y equipos en oficinas y aulas académicas, brindando respaldo técnico además a los sistemas internos de la institución.',
     ],
-    tags: ['ServiceNow', 'Microsoft 365', 'Azure AD'],
+    tags: ['ServiceNow', 'Microsoft 365', 'Entra ID'],
     sort_order: 1,
   },
   {
@@ -1385,7 +1385,7 @@ const CV_ENTRIES_SEED = [
   { entry_key: 'skill_auto_ia', role_scope: 'automation', section_type: 'habilidad', title: 'Automatización e IA', tags: ['n8n', 'Graph API', 'Webhooks', 'Gemini', 'Ollama', 'PostgreSQL'], sort_order: 3 },
   { entry_key: 'skill_auto_devops', role_scope: 'automation', section_type: 'habilidad', title: 'Automatización e IA', tags: [], sort_order: 4, is_active: false },
 
-  { entry_key: 'skill_cloud_soporte', role_scope: 'cloud', section_type: 'habilidad', title: 'Soporte e identidad', tags: ['N1/N2', 'ServiceNow', 'Jira', 'Microsoft 365', 'Azure AD', 'ITIL'], sort_order: 1 },
+  { entry_key: 'skill_cloud_soporte', role_scope: 'cloud', section_type: 'habilidad', title: 'Soporte e identidad', tags: ['N1/N2', 'ServiceNow', 'Jira', 'Microsoft 365', 'Entra ID (Azure AD)', 'ITIL'], sort_order: 1 },
   { entry_key: 'skill_cloud_linux', role_scope: 'cloud', section_type: 'habilidad', title: 'Infraestructura', tags: ['Ubuntu Server', 'Docker', 'Nginx', 'Cloudflare Tunnel', 'CI/CD'], sort_order: 2 },
   { entry_key: 'skill_cloud_redes', role_scope: 'cloud', section_type: 'habilidad', title: 'Redes y scripts', tags: ['TCP/IP', 'DNS', 'DHCP', 'VPN', 'Wi-Fi', 'PowerShell', 'Bash', 'Python'], sort_order: 3 },
   { entry_key: 'skill_cloud_scripting', role_scope: 'cloud', section_type: 'habilidad', title: 'Redes y scripts', tags: [], sort_order: 4, is_active: false },

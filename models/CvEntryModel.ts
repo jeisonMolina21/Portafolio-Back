@@ -117,6 +117,14 @@ function mergeExperiencesForGeneral(entries: CvEntryRow[]) {
 
   const limitPerArea = 2;
   const countByOrgArea = new Map<string, number>();
+  // Evita repetir en CV Integral dos viñetas de distinta área que cubren el mismo logro (-70% M365 o Ubuntu/Tunnel)
+  const bulletTopic = (text: string): string | null => {
+    const t = text.toLowerCase();
+    if (t.includes('70%') && (t.includes('500') || t.includes('m365') || t.includes('microsoft 365'))) return 'horizonte-m365-70';
+    if (t.includes('ubuntu') && t.includes('cloudflare tunnel') && t.includes('ollama')) return 'freelance-ubuntu-tunnel';
+    return null;
+  };
+  const seenTopics = new Set<string>();
 
   for (const row of ordered) {
     const key = `${row.organization || ''}|${row.period_label || ''}`;
@@ -140,8 +148,11 @@ function mergeExperiencesForGeneral(entries: CvEntryRow[]) {
     const areaKey = `${key}|${row.role_scope}`;
     let added = countByOrgArea.get(areaKey) || 0;
     for (const h of row.highlights) {
+      const topic = bulletTopic(h);
+      if (topic && seenTopics.has(topic)) continue;
       if (!bucket.seen.has(h) && added < limitPerArea) {
         bucket.seen.add(h);
+        if (topic) seenTopics.add(topic);
         bucket.highlights.push(h);
         added += 1;
       }
